@@ -1,23 +1,26 @@
-# Leadership Compass — audience edition
+# Leadership Compass | The Group Trip
 
-One canonical app lives at the root. `leadership-quiz/index.html` redirects old links to it, preserving query parameters and fragments. Publish the **whole root folder**, not the redirect folder.
+Open the [audience page](https://seekembrace.github.io/leadership-quiz/) before the first talk. Participants pick a leadership aspiration. Ask them to keep the same tab open and type one word after each segment. The six codes unlock five pairs of statements and the final round.
 
-Run `python -m http.server 8080` from the root, then visit http://localhost:8080. Static hosting works; no dependencies, build, external fonts, or backend are needed.
+| End of segment | Reveal | Opens |
+| --- | --- | --- |
+| Warren Buffett | MOAT | Choosing how much to delegate |
+| Dr. Lisa Su | CHIP | Inspiring a change of plan |
+| Elon Musk | ORBIT | Taking the lead |
+| Roshni Nadar Malhotra | VOICE | Including the group |
+| Falguni Nayar | BEAUTY | Following through |
+| Nithin Kamath | TRADE | Priorities and the hotel cancellation |
 
-## Live flow
+Use [presenter controls](https://seekembrace.github.io/leadership-quiz/?presenter=1) or tap the brand five times in three seconds. Copy a link for each slide or use the words above. The opening is part 0. Each new link uses part 1 to 6 plus the corresponding code. Retire QR links from earlier editions. A later word or link opens previous stops so late arrivals can catch up. Every response is required for a card.
 
-Ten short team-focused statements, five ranked priorities, and one deadline scenario. About five minutes of interaction spread across the presentation. The profile describes the leader the participant **wants to become**. It is not a validated assessment or a measure of leadership skill.
+Demo mode unlocks navigation in the current tab until reload. Use a separate browser for rehearsals. Reset clears the trip answers in that browser.
 
-Part 1 is open. Codes for parts 2–6: **DECIDE, LISTEN, METRICS, TRUST, VENN**. Codes pace the session; they are not security controls. A later QR link unlocks earlier parts for late arrivals. Open `?presenter=1` or tap the brand five times within three seconds for demo mode and copyable QR URLs. Links must use the same host/browser to keep saved answers.
+## Reading the card
 
-Each style sums its two ratings (2–10). Final ranking breaks ties only. Ties are explained on screen, including equal ratings across all styles. The deadline scenario does not change scores. All 20 ordered style combinations have reflection content. Case-study connections are illustrative, not personality matches.
+The trip personality and archetype use the top two styles in order, with 20 possible combinations. Each style adds two ratings from 1 to 5. The five priorities settle equal totals only. When all totals tie, the pair comes entirely from the ranking. The opening goal and crisis response are compared separately with the top ratings. The result is a conversation starter about the scenario, not a measure of leadership ability.
 
-The main result contains two preferences and one experiment. Optional details contain the chart, combination lens, deadline reflection, and presentation connections. Copy produces a short aspirational summary. Save/print includes optional detail.
+Participants can download a 1080 × 1920 PNG, print the summary or copy the text. Where supported, the Share button uses the phone’s share sheet. The quiz stores its own progress under leadership_compass_trip_v1 in local storage, independently from earlier editions. It sends no responses to a server or to StrawPoll.
 
-## Persistence and accessibility
+## Running locally
 
-Validated progress uses `leadership_compass_v4` in local storage. Earlier `leadership_quiz_v3` answers are deliberately not imported because the questions changed. Old data is left intact. Saving failures display a keep-this-tab-open notice. Reset clears only this edition’s progress.
-
-Selections retain keyboard focus. Navigation focuses the heading. Ranking and copying announce concise updates. Presenter controls support Escape, focus trapping, and focus return. Motion respects device preferences. Clipboard failures are reported rather than shown as success.
-
-No answer data is sent by the app. Hosting providers may keep normal request logs. Test the deployed QR links and printing on the devices used for the event.
+Serve the root folder with python -m http.server 8080 and open http://localhost:8080. The nested leadership-quiz folder redirects to the root. Use the entire root folder for deployment. No build tools or external assets are required.

@@ -1,492 +1,159 @@
-export const INTRO_TEXT =
-  "Picture yourself leading a team. Choose who you want to become; you can change your answers.";
-
-export const SCALE_LEGEND =
-  "How much do you agree? 1 = Strongly disagree · 5 = Strongly agree";
-
-export const SCALE_TINY = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
-
-export const STYLES = [
-  {
-    id: "transformational",
-    partNumber: 1,
-    name: "Transformational",
-    shortName: "Transform.",
-    unlockCode: null, // Part 1 is open from the start
-    caseCue: "Case lens: Satya Nadella / Dr. Lisa Su / N. Chandrasekaran — Vision & Reinvention",
-    blindSpotCost:
-      "Without stepping back to question the bigger picture, you can work relentlessly on a plan that no longer leads where you actually want to go.",
-    borrowHabit: "At your next team meeting, finish this sentence together: “Our work matters because…”",
+// The first letter of each key identifies a style, independent of stage order.
+export const styles = {
+  T: {
+    name: "Transformational", goal: "Inspire people to try something new", short: "Inspire change",
+    priority: "Make the trip memorable",
     questions: [
-      {
-        id: "t1",
-        prompt:
-          "I want to help my team see a bigger purpose behind our work.",
-      },
-      {
-        id: "t2",
-        prompt:
-          "I want to help my team try a new approach when the old one stops working.",
-      },
+      "Before discussing hotels and transport, I would get everyone talking about what would make this trip worth remembering.",
+      "Even if everyone is happy with the existing plan, I would try to get them excited about a better idea that takes more effort."
     ],
+    crisis: "Find a way to turn the cancellation into a new adventure.",
+    action: "Ask everyone what would make the extra effort worth it before pitching a bigger idea."
   },
-  {
-    id: "autocratic",
-    partNumber: 2,
-    name: "Autocratic",
-    shortName: "Autocratic",
-    unlockCode: "DECIDE",
-    caseCue: "Case lens: Elon Musk / Bhavish Aggarwal — Crisis Command & Single-Point Ownership",
-    blindSpotCost:
-      "Avoiding a firm call when time is tight lets debates drag on, blurs ownership, and stalls progress right when speed matters most.",
-    borrowHabit: "For one urgent team decision, name the owner, make the call, and explain why.",
+  A: {
+    name: "Autocratic", goal: "Take the lead when a decision is needed", short: "Make the call",
+    priority: "Make decisions without unnecessary delays",
     questions: [
-      {
-        id: "a1",
-        prompt:
-          "When time is short, I want to make the final call for my team.",
-      },
-      {
-        id: "a2",
-        prompt:
-          "When a decision is urgent, I want to give my team clear instructions.",
-      },
+      "If two equally good hotels are available and nobody can agree, I would choose one myself and ask everyone to go with it.",
+      "When planning begins, I would tell each friend what to handle instead of waiting for them to choose."
     ],
+    crisis: "Pick an available hotel within budget and ask everyone to confirm right away.",
+    action: "When a discussion stalls, recommend one option and explain the trade-off in a sentence."
   },
-  {
-    id: "democratic",
-    partNumber: 3,
-    name: "Democratic",
-    shortName: "Democratic",
-    unlockCode: "LISTEN",
-    caseCue: "Case lens: Indra Nooyi / Roshni Nadar Malhotra — Collective Buy-In & Human Connection",
-    blindSpotCost:
-      "Skipping outside views traps you in your own assumptions—blind spots go unchallenged and teammates stop speaking up with better ideas.",
-    borrowHabit: "Before your next team decision, ask: “What view are we missing?”",
+  D: {
+    name: "Democratic", goal: "Give everyone a voice in decisions", short: "Hear everyone",
+    priority: "Make everyone feel included",
     questions: [
-      {
-        id: "d1",
-        prompt:
-          "Before a major decision, I want to hear different views from my team.",
-      },
-      {
-        id: "d2",
-        prompt:
-          "I want my team to help shape the plans we will carry out together.",
-      },
+      "Even if I strongly prefer one itinerary, I would go with the majority vote.",
+      "If three of us agree but one friend is unusually quiet, I would pause to hear their opinion before we decide."
     ],
+    crisis: "Get everyone on a quick call and decide together.",
+    action: "Before the next vote, invite the person who has spoken least to share a concern."
   },
-  {
-    id: "transactional",
-    partNumber: 4,
-    name: "Transactional",
-    shortName: "Transact.",
-    unlockCode: "METRICS",
-    caseCue: "Case lens: Mary Barra / Falguni Nayar — Capital Rigor & Unit Economics",
-    blindSpotCost:
-      "Without clear targets and honest measurement, teams stay busy on work that feels good instead of what actually moves results.",
-    borrowHabit: "Agree one clear team target and a time to check progress this week.",
+  X: {
+    name: "Transactional", goal: "Set clear expectations and follow through", short: "Keep commitments",
+    priority: "Make sure everyone honours their commitments",
     questions: [
-      {
-        id: "x1",
-        prompt:
-          "I want to agree clear targets with my team and check our progress.",
-      },
-      {
-        id: "x2",
-        prompt:
-          "I want to recognise good work using clear, agreed expectations.",
-      },
+      "I would agree on exactly what each friend needs to arrange and by when, even if they find it too formal.",
+      "If a friend misses a booking deadline, I would ask them to sort it out instead of quietly taking over."
     ],
+    crisis: "Check the refund and compare replacement costs against our budget.",
+    action: "Agree on one deadline and what the group will do if someone misses it."
   },
-  {
-    id: "laissezFaire",
-    partNumber: 5,
-    name: "Laissez-Faire",
-    shortName: "Laissez-F.",
-    unlockCode: "TRUST",
-    caseCue: "Case lens: Warren Buffett (Tribute) / Nithin Kamath — Delegated Autonomy & Trust",
-    blindSpotCost:
-      "If you hold on to every task, work waits for you and others stop taking ownership.",
-    borrowHabit: "Give a teammate one task. Agree the outcome and deadline, then let them choose the method.",
+  L: {
+    name: "Laissez-faire", goal: "Trust people to work things out their own way", short: "Give people room",
+    priority: "Give everyone freedom to enjoy the trip their own way",
     questions: [
-      {
-        id: "l1",
-        prompt:
-          "I want to give capable teammates freedom to choose how they work.",
-      },
-      {
-        id: "l2",
-        prompt:
-          "Once we agree the goal, I want teammates to make day-to-day decisions.",
-      },
+      "If a friend agrees to arrange our stay, I would trust their choice without checking the options myself.",
+      "If a friend is planning part of the trip differently from how I would, I would leave them to it unless they ask for help or something goes wrong."
     ],
-  },
-];
-
-export const PART6_UNLOCK_CODE = "VENN";
-
-export const RANK_OPTIONS = [
-  {
-    styleId: "transformational",
-    label: "Giving people a bigger goal and changing what no longer works",
-  },
-  {
-    styleId: "autocratic",
-    label: "Making the call and owning it when time is short",
-  },
-  {
-    styleId: "democratic",
-    label: "Hearing other views before deciding",
-  },
-  {
-    styleId: "transactional",
-    label: "Clear targets, honest measurement and fair rewards",
-  },
-  {
-    styleId: "laissezFaire",
-    label: "Trusting capable people to do it their way",
-  },
-];
-
-export const CRUNCH_OPTIONS = [
-  {
-    styleId: "transformational",
-    label: "Remind everyone why it matters and rethink the approach boldly.",
-  },
-  {
-    styleId: "autocratic",
-    label: "Take charge, cut the scope and assign owners with deadlines.",
-  },
-  {
-    styleId: "democratic",
-    label: "Get the team together for 15 minutes and agree the fix.",
-  },
-  {
-    styleId: "transactional",
-    label: "Find what carries the most weight and move effort there.",
-  },
-  {
-    styleId: "laissezFaire",
-    label: "Clear blockers and let the strongest people run their parts.",
-  },
-];
-
-export const CRUNCH_LINES = {
-  transformational:
-    "Under pressure, you steady the room by reminding people why the work matters and looking for a bold reset rather than patching an old plan.",
-  autocratic:
-    "Under pressure, you cut through drift by narrowing scope, making the call yourself, and setting clear owners with firm deadlines.",
-  democratic:
-    "Under pressure, you lean on the group—pulling everyone together briefly so blind spots surface fast and the team owns the recovery.",
-  transactional:
-    "Under pressure, you zero in on what carries the highest weight and shift time and effort strictly toward high-impact deliverables.",
-  laissezFaire:
-    "Under pressure, your first instinct is to clear roadblocks for your strongest people and trust them to execute without hovering.",
+    crisis: "Ask the friend who knows the area best to find a place and let them handle it.",
+    action: "Agree on the outcome, then let a teammate choose the method without checking every step."
+  }
 };
 
-// Complete 20-pair ordered Synergy Matrix: ${dominantId}__${supportingId}
-export const SYNERGY_MATRIX = {
-  // 1. Transformational Dominant (4)
-  transformational__autocratic: {
-    archetype: "The Disciplined Visionary",
-    dimensions: {
-      decisions: "Decisive on big bets",
-      direction: "Bold vision, tight deadlines",
-      people: "Hands-on accountability",
-      horizon: "Long-term change",
-    },
-    edge: "You may aim to pair an ambitious long-term direction with firm, no-excuses follow-through. A possible strength of this combination is turning big ideas into finished milestones on schedule instead of letting them stay abstract.",
-    tension: "Shifting priorities at high sprint speed can wear out steady teammates if you rarely pause to explain why a target moved.",
-  },
-  transformational__democratic: {
-    archetype: "The Culture Architect",
-    dimensions: {
-      decisions: "Consultative then bold",
-      direction: "Co-created future",
-      people: "High-trust collaboration",
-      horizon: "Long-term change",
-    },
-    edge: "You may aim to drive major change by building trust and shared curiosity first. A possible strength of this combination is bringing people willingly through big shifts because they helped shape the path.",
-    tension: "Waiting for broad agreement before every adjustment can slow down urgent moves when timing matters.",
-  },
-  transformational__transactional: {
-    archetype: "The Pragmatic Pioneer",
-    dimensions: {
-      decisions: "Evidence-backed bets",
-      direction: "Exploratory with scorecards",
-      people: "Outcome-focused",
-      horizon: "Long-term with weekly checks",
-    },
-    edge: "You may aim to pair forward-looking bets with clear weekly scorecards today. A possible strength of this combination is proving new ideas with tangible results instead of relying on hype alone.",
-    tension: "Early experiments can get cut too quickly if short-term numbers are judged before a new approach has time to click.",
-  },
-  transformational__laissezFaire: {
-    archetype: "The North-Star Enabler",
-    dimensions: {
-      decisions: "Big-picture, hands-off",
-      direction: "Exploratory direction",
-      people: "High autonomy",
-      horizon: "Long-term change",
-    },
-    edge: "You may aim to set a compelling destination and leave capable teammates free to invent how to reach it. A possible strength of this combination is attracting self-starters who do their best work without hovering.",
-    tension: "Without a few shared checkpoints, independent teammates can pull toward incompatible versions of your vision.",
-  },
+export const ids = Object.keys(styles);
+export const stages = [
+  {speaker: "Warren Buffett", code: "MOAT", style: "L", title: "The hotel shortlist", lens: "What would you trust someone else to decide once you’ve set a budget?"},
+  {speaker: "Dr. Lisa Su", code: "CHIP", style: "T", title: "The big idea", lens: "What could make a group willing to change direction together?"},
+  {speaker: "Elon Musk", code: "ORBIT", style: "A", title: "The group chat stalls", lens: "When would a quick decision be worth giving up another round of debate?"},
+  {speaker: "Roshni Nadar Malhotra", code: "VOICE", style: "D", title: "Three votes and a silence", lens: "How would you bring a quiet voice into an important decision?"},
+  {speaker: "Falguni Nayar", code: "BEAUTY", style: "X", title: "Who booked what?", lens: "Which commitment would you check before moving to the next step?"},
+  {speaker: "Nithin Kamath", code: "TRADE", title: "The last call", lens: "When time is short, what can a trusted teammate handle independently?"}
+];
 
-  // 2. Autocratic Dominant (4)
-  autocratic__transformational: {
-    archetype: "The Moonshot Commander",
-    dimensions: {
-      decisions: "Fast solo calls",
-      direction: "Structured around a big goal",
-      people: "Direct command",
-      horizon: "Urgent push, big horizon",
-    },
-    edge: "You may aim to move quickly with clear top-down calls while anchoring the group to a goal worth stretching for. A possible strength of this combination is getting people behind tough deadlines because the destination feels meaningful.",
-    tension: "Treating every routine hiccup like an urgent crisis can exhaust your team and discourage thoughtful pushback.",
-  },
-  autocratic__democratic: {
-    archetype: "Debate Hard, Decide Solo",
-    dimensions: {
-      decisions: "Decisive after input",
-      direction: "Structured after debate",
-      people: "Candid then directive",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to invite honest pushback before the clock runs out, then absorb what you heard and make a clean call. A possible strength of this combination is combining sharp error-checking with zero confusion about who owns the final step.",
-    tension: "If teammates sense you already decided before asking, discussion starts feeling like a formality.",
-  },
-  autocratic__transactional: {
-    archetype: "The Turnaround Enforcer",
-    dimensions: {
-      decisions: "Unilateral and data-led",
-      direction: "Structured execution",
-      people: "Hands-on accountability",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to spot weak numbers fast and act immediately to cut wasted effort. A possible strength of this combination is rescuing slipping timelines or struggling teams through crisp standards and rapid resets.",
-    tension: "Leaning only on mandates and scorecards can drain energy and initiative once the crunch passes.",
-  },
-  autocratic__laissezFaire: {
-    archetype: "Tight Frame, Free Hands",
-    dimensions: {
-      decisions: "Clear solo boundaries",
-      direction: "Fixed targets, open methods",
-      people: "Empowering with guardrails",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to lock non-negotiable deadlines and standards upfront, then step back and let trusted owners run. A possible strength of this combination is giving strong people real freedom inside unambiguous boundaries.",
-    tension: "Sudden switches between total hands-off trust and sharp overrides can catch teammates off guard if your red lines aren't stated early.",
-  },
+// Each ordered pair has a distinct travel persona, archetype, strength and tension.
+const pairs = {
+  TA: ["The Sunrise Ringleader", "The Disciplined Visionary", "You get people excited about the sunrise trek and pick a departure time.", "Will everyone who liked the idea be ready at 5 AM?"],
+  TD: ["The Group Chat Motivator", "The Culture Architect", "You pitch an adventure and invite everyone to shape it.", "Whose quieter idea could make your plan better?"],
+  TX: ["The Adventure Accountant", "The Pragmatic Pioneer", "You find a once-in-a-lifetime idea and work out how to pay for it.", "Would a rough first estimate make you drop a promising idea too soon?"],
+  TL: ["The Detour Dreamer", "The Visionary Enabler", "You give the trip a theme and leave room for everyone’s discoveries.", "How will four different adventures still feel like one trip?"],
 
-  // 3. Democratic Dominant (4)
-  democratic__transformational: {
-    archetype: "The Purpose Unifier",
-    dimensions: {
-      decisions: "Consultative alignment",
-      direction: "Shared long-term direction",
-      people: "Warm and empowering",
-      horizon: "Long-term change",
-    },
-    edge: "You may aim to connect genuine listening and care for people to an energizing shared purpose. A possible strength of this combination is keeping groups united through demanding, multi-month pushes.",
-    tension: "Avoiding direct friction with holdouts can stretch tough decisions longer than the schedule allows.",
-  },
-  democratic__autocratic: {
-    archetype: "The Decisive Steward",
-    dimensions: {
-      decisions: "Consultative then decisive",
-      direction: "Collaborative with firm stops",
-      people: "Respectful and firm",
-      horizon: "Balanced near and long",
-    },
-    edge: "You may aim to lead through open discussion in calm weeks, then switch cleanly into firm direction when debate stalls. A possible strength of this combination is earning the goodwill that makes people back your tough calls.",
-    tension: "Waiting a beat too long to make the directive switch during fast-moving crunches can leave teammates waiting for clarity.",
-  },
-  democratic__transactional: {
-    archetype: "The Accountable Partner",
-    dimensions: {
-      decisions: "Consultative and objective",
-      direction: "Co-designed metrics",
-      people: "Supportive yet measured",
-      horizon: "Near-term discipline",
-    },
-    edge: "You may aim to build supportive, inclusive teams while holding everyone—yourself included—to honest, visible standards. A possible strength of this combination is pairing fairness and warmth with dependable results.",
-    tension: "Calling out missed commitments feels personally taxing when you value close working relationships.",
-  },
-  democratic__laissezFaire: {
-    archetype: "The High-Trust Collective",
-    dimensions: {
-      decisions: "Consensus-oriented",
-      direction: "Exploratory and shared",
-      people: "Highly empowering",
-      horizon: "Steady long-term",
-    },
-    edge: "You may aim to give thoughtful teammates room to shape priorities and manage their own work with minimal hierarchy. A possible strength of this combination is high ownership and low friction in mature peer groups.",
-    tension: "When a teammate slips or two groups deadlock, shared trust can delay the firm nudge needed to get unstuck.",
-  },
+  AT: ["The Trip Captain", "The Bold Initiator", "You break a deadlock by picking a plan people can get excited about.", "Can the group still challenge your choice once you’ve sold the idea?"],
+  AD: ["The Poll Closer", "The Consultative Decider", "You listen to the group and step in when the debate starts looping.", "Does everyone know when you’ll make the final call?"],
+  AX: ["The Already Booked Friend", "The Decisive Organiser", "You pick a workable plan and get the bookings moving.", "What might you miss by confirming before the last reply?"],
+  AL: ["The Route Setter", "The Decisive Delegator", "You pick the destination and trust your friends with the details.", "Where would your friends welcome more say in the big decision?"],
 
-  // 4. Transactional Dominant (4)
-  transactional__transformational: {
-    archetype: "The Disciplined Scaler",
-    dimensions: {
-      decisions: "Metric-tested bets",
-      direction: "Structured growth path",
-      people: "Clarity on outcomes",
-      horizon: "Steady long-term build",
-    },
-    edge: "You may aim to back bigger ideas only after the basic numbers prove out. A possible strength of this combination is earning lasting credibility because your ambition rests on verifiable progress.",
-    tension: "Over-relying on quick wins can starve bold improvements that take months before showing up in scores.",
-  },
-  transactional__autocratic: {
-    archetype: "The Capital Guardian",
-    dimensions: {
-      decisions: "Fast, metric-driven calls",
-      direction: "Strict structured targets",
-      people: "Hands-on standards",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to pair sharp performance tracking with the nerve to pull the plug fast when effort isn't paying off. A possible strength of this combination is protecting time and energy from low-return busywork.",
-    tension: "Cutting projects abruptly without walking teammates through the reasoning can make people hesitant to propose fresh ideas.",
-  },
-  transactional__democratic: {
-    archetype: "The Transparent Operator",
-    dimensions: {
-      decisions: "Consultative on targets",
-      direction: "Shared scoreboard",
-      people: "Fair and collaborative",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to track progress rigorously while inviting teammates to co-design the goals and talk honestly about bottlenecks. A possible strength of this combination is turning numbers into a shared tool rather than pressure.",
-    tension: "Debating whether every target is perfectly fair can delay urgent shifts when a deadline closes in.",
-  },
-  transactional__laissezFaire: {
-    archetype: "The Scorecard Capitalist",
-    dimensions: {
-      decisions: "Delegated inside targets",
-      direction: "Clear goals, free methods",
-      people: "Empowering with guardrails",
-      horizon: "Immediate execution",
-    },
-    edge: "You may aim to agree on clear outcomes and boundaries upfront, then step back completely on day-to-day methods. A possible strength of this combination is giving capable people clarity without micromanaging.",
-    tension: "Relying only on end-of-week numbers can miss early signs of burnout or quiet misunderstandings inside the work.",
-  },
+  DT: ["The Dream Trip Host", "The Purpose Unifier", "You turn four different wish lists into a trip people can picture together.", "Could trying to include every idea dilute the best one?"],
+  DA: ["The Friendly Tie-Breaker", "The Decisive Steward", "You give everyone a turn before settling a close call.", "How will you show the losing side you heard them?"],
+  DX: ["The WhatsApp Poll Admin", "The Accountable Partner", "You turn the winning vote into a plan with names and dates.", "Who might feel committed to a task they never chose?"],
+  DL: ["The Everyone’s Invited Friend", "The Collaborative Guide", "You ask what matters to everyone and make space for separate plans.", "When is it worth asking everyone to stay together?"],
 
-  // 5. Laissez-Faire Dominant (4)
-  laissezFaire__transformational: {
-    archetype: "The Venture Patron",
-    dimensions: {
-      decisions: "Hands-off empowerment",
-      direction: "Exploratory and vision-led",
-      people: "Deeply empowering",
-      horizon: "Long-term change",
-    },
-    edge: "You may aim to rally capable people around an inspiring long-term thesis and step back so they can build without needless check-ins. A possible strength of this combination is multiplying talent rather than centralizing control.",
-    tension: "Without periodic alignment, autonomous teammates can drift in slightly different strategic directions.",
-  },
-  laissezFaire__autocratic: {
-    archetype: "Hands-Off Until It Burns",
-    dimensions: {
-      decisions: "Delegated until threshold",
-      direction: "Light frame, hard stop",
-      people: "Empowering until crunch",
-      horizon: "Flexible then urgent",
-    },
-    edge: "You may aim to leave strong people completely alone day to day, yet step in decisively the moment quality, ethics, or deadlines cross a line. A possible strength of this combination is calm trust paired with a real safety net.",
-    tension: "Sudden interventions can surprise teammates if you didn't spell out your exact escalation triggers ahead of time.",
-  },
-  laissezFaire__democratic: {
-    archetype: "The Servant Enabler",
-    dimensions: {
-      decisions: "Consultative and delegated",
-      direction: "Exploratory and open",
-      people: "High-trust empowering",
-      horizon: "Steady long-term",
-    },
-    edge: "You may aim to combine wide day-to-day freedom with open communication and low hierarchy. A possible strength of this combination is building calm, honest environments where people look out for the work without internal politics.",
-    tension: "Without firm deadlines or a sharp push, teams can move slowly when external rules or schedules change suddenly.",
-  },
-  laissezFaire__transactional: {
-    archetype: "The Architect of Autonomy",
-    dimensions: {
-      decisions: "Delegated with reviews",
-      direction: "Structured guardrails",
-      people: "Empowering with guardrails",
-      horizon: "Long-term consistency",
-    },
-    edge: "You may aim to separate daily execution freedom from clear outcome reviews—teammates own how they work while you watch core benchmarks and risk. A possible strength of this combination is scaling trust cleanly without losing discipline.",
-    tension: "Trusting strong past track records too passively can hide slow drift until a major milestone is already at risk.",
-  },
+  XT: ["The Bucket List Budgeter", "The Practical Visionary", "You make the numbers work so the group can try something special.", "Is there room in the plan for a great last-minute idea?"],
+  XA: ["The Booking Boss", "The Resource Guardian", "You set spending limits and choose quickly within them.", "When would a small exception be worth discussing?"],
+  XD: ["The Splitwise Diplomat", "The Transparent Organiser", "You make the costs clear and ask the group what feels fair.", "Can everyone comfortably say the plan costs too much?"],
+  XL: ["The Spreadsheet Minimalist", "The Structured Delegator", "You set deadlines and leave each friend free to meet them their way.", "What early warning would tell you someone needs help?"],
+
+  LT: ["The Scenic Route Scout", "The Creative Enabler", "You leave people room to surprise the group with an unexpected stop.", "Who will connect the discoveries into a workable route?"],
+  LA: ["The Backup Driver", "The Adaptive Coordinator", "You let everyone do their thing and step in when a decision gets stuck.", "How will your friends know when you’re about to take over?"],
+  LD: ["The Go-With-the-Flow Friend", "The Supportive Facilitator", "You give people space and check that everyone still feels included.", "Does everyone feel comfortable asking for more direction?"],
+  LX: ["The Meet-You-There Friend", "The Architect of Autonomy", "You trust everyone to find their own way to an agreed meeting point.", "What happens if someone misses the last bus?"]
 };
 
-// Exact CEO profiles from our verified 2026 research dossiers
-export const CEO_MATCHES = {
-  global: [
-    { name: "Satya Nadella", dominant: "transformational", supporting: "democratic" },
-    { name: "Lisa Su", dominant: "transformational", supporting: "transactional" },
-    { name: "Elon Musk", dominant: "autocratic", supporting: "transformational" },
-    { name: "Indra Nooyi", dominant: "democratic", supporting: "transformational" },
-    { name: "Mary Barra", dominant: "transactional", supporting: "democratic" },
-    { name: "Warren Buffett", dominant: "laissezFaire", supporting: "transactional" },
-  ],
-  indian: [
-    { name: "N. Chandrasekaran", dominant: "transformational", supporting: "transactional" },
-    { name: "Bhavish Aggarwal", dominant: "autocratic", supporting: "transformational" },
-    { name: "Roshni Nadar Malhotra", dominant: "democratic", supporting: "transformational" },
-    { name: "Falguni Nayar", dominant: "transactional", supporting: "autocratic" },
-    { name: "Nithin Kamath", dominant: "laissezFaire", supporting: "democratic" },
-  ],
+export const validRating = v => Number.isInteger(v) && v >= 1 && v <= 5;
+
+// Compare choices from this scenario without inferring a permanent trait.
+const shifts = {
+  TT: "You looked for a new adventure both times. Would a tired friend prefer a familiar backup?",
+  TA: "You like imagining alternatives. With one night left, you chose to narrow them down to one hotel.",
+  TD: "You like pitching new ideas. When the hotel cancelled, you wanted the group to decide together.",
+  TX: "You like a big idea. Under pressure, your first question became what the group could afford.",
+  TL: "You like shaping the adventure. In the crisis, you handed the choice to the friend with local knowledge.",
+  AT: "You favour quick decisions. This time you saw a reason to rethink the whole adventure first.",
+  AA: "You chose speed both times. What one detail would you check before asking everyone to confirm?",
+  AD: "You like making the call. With a booking at stake, you chose to get everyone on the phone first.",
+  AX: "You favour a quick decision. The cancellation made you check the numbers before choosing a hotel.",
+  AL: "You like deciding quickly. This time, you trusted someone else’s local knowledge more.",
+  DT: "You like hearing every voice. When the plan fell apart, you started by imagining a new one.",
+  DA: "You value a group decision. With one night left, you picked a hotel and asked for a quick yes.",
+  DD: "You wanted everyone involved even at 11 PM. How long would you wait for the sleeping friend?",
+  DX: "You like to hear everyone out. In the crisis, you chose to work out the cost before calling a vote.",
+  DL: "You favour a group decision. Under pressure, you trusted one friend to choose for everyone.",
+  XT: "You like sticking to commitments. A cancelled booking gave you a reason to try something new.",
+  XA: "You value a clear plan. With time running out, you chose one hotel before comparing every option.",
+  XD: "You value a clear agreement. In the crisis, you wanted a conversation before making a new one.",
+  XX: "You kept the budget in focus both times. How much time would you spend checking prices at 11 PM?",
+  XL: "You like to track commitments. With a night to spare, you gave one friend room to find the solution.",
+  LT: "You usually give friends space to plan. The cancellation made you want to shape a new adventure.",
+  LA: "You give others room to decide. When the booking fell through, you chose the hotel yourself.",
+  LD: "You like letting friends decide independently. In the crisis, you brought everyone together.",
+  LX: "You trust others with the details. When the hotel cancelled, you wanted to check the costs yourself.",
+  LL: "You trusted a friend to handle the details even at 11 PM. When would you step back in?"
 };
 
-export const validRating = value => Number.isInteger(value) && value >= 1 && value <= 5;
-
-export function classifySpread(spread) {
-  if (spread <= 2) return { label: "Closely grouped preferences", description: "Your ratings are similar across the five approaches. This does not measure your ability to switch between them." };
-  if (spread >= 5) return { label: "More distinct preferences", description: "You favoured some approaches more strongly in this exercise. Every approach can still be useful." };
-  return { label: "Some separation in preferences", description: "Some approaches appealed to you more than others in this exercise." };
-}
-
-// Pure v3 scoring engine: sum of two ratings (2-10), ties broken strictly by rankOrder
-export function computeProfile(answers = {}, rankOrder = []) {
-  const rows = STYLES.map((style) => {
-    const qA = validRating(answers?.[style.questions[0].id]) ? answers[style.questions[0].id] : 0;
-    const qB = validRating(answers?.[style.questions[1].id]) ? answers[style.questions[1].id] : 0;
-    return {
-      style,
-      raw: qA + qB,
-    };
-  });
-
-  rows.sort((a, b) => {
-    if (b.raw !== a.raw) return b.raw - a.raw;
-    const idxA = rankOrder.indexOf(a.style.id);
-    const idxB = rankOrder.indexOf(b.style.id);
-    const rankA = idxA === -1 ? 99 + a.style.partNumber : idxA;
-    const rankB = idxB === -1 ? 99 + b.style.partNumber : idxB;
-    return rankA - rankB;
-  });
-
-  const dominant = rows[0];
-  const supporting = rows[1];
-  const notThis = rows[rows.length - 1];
-  const spreadProfile = classifySpread(dominant.raw - notThis.raw);
-  const synergy = SYNERGY_MATRIX[`${dominant.style.id}__${supporting.style.id}`];
-
-  return {
-    rows,
-    dominant,
-    supporting,
-    notThis,
-    spreadProfile,
-    hasTies: new Set(rows.map(row => row.raw)).size < rows.length,
-    allTied: rows.every(row => row.raw === rows[0].raw),
-    synergy,
-  };
-}
-
-// Illustrative connection to the presentation, not a personality match.
-export function findCeoMatch(dominantId, supportingId, _leastId, poolKey = "global") {
-  const pool = CEO_MATCHES[poolKey] || CEO_MATCHES.global;
-  const exact = pool.find(c => c.dominant === dominantId && c.supporting === supportingId);
-  const ceo = exact || pool.find(c => c.dominant === dominantId) || pool[0];
-  return { ceo, badge: exact ? "Two approaches in common" : "One approach in common" };
+export function profile({answers, rank, aim, crisis}) {
+  const rows = ids.map(id => ({id, total: answers[id + 0] + answers[id + 1]}))
+    .sort((a, b) => b.total - a.total || rank.indexOf(a.id) - rank.indexOf(b.id));
+  const [first, second] = rows.map(row => row.id);
+  const [personality, archetype, meaning, tension] = pairs[first + second];
+  const top = rows.filter(r => r.total === rows[0].total).map(r => r.id);
+  const allTied = top.length === ids.length;
+  const tied = new Set(rows.map(r => r.total)).size < rows.length;
+  const explanation = allTied
+    ? "All five ratings tied. Your priority order alone picked this pair."
+    : top.length > 1
+      ? top.length + " styles tied for first. Your priority order broke the tie."
+      : tied ? "Your priority order settled ties below first place." : "Your two ratings for each style determined the order.";
+  let insight;
+  if (allTied) {
+    insight = aim === crisis ? "Your goal and crisis choice agree. Your trip ratings show no clear favourite."
+      : "Your crisis choice differs from your goal. Your trip ratings show no clear favourite.";
+  } else if (top.length === 1) {
+    insight = shifts[first + crisis];
+  } else if (top.includes(aim) && top.includes(crisis)) {
+    insight = aim === crisis ? "Your goal and crisis choice both match a top trip preference."
+      : "Your goal and crisis choice differ, but both were tied for first on the trip.";
+  } else if (aim === crisis) {
+    insight = "The cancellation brought your chosen response closer to your goal than your top trip preference.";
+  } else if (top.includes(aim)) {
+    insight = "Your goal fits your trip ratings. The cancellation drew you towards a different approach.";
+  } else if (top.includes(crisis)) {
+    insight = "Your crisis choice fits your trip ratings. Your goal points to a different skill to practise.";
+  } else {
+    insight = "You chose three different approaches. What changed when you had just one night to act?";
+  }
+  const practice = top.includes(aim) && aim === crisis ? rows.at(-1).id : aim;
+  return {rows, first, second, personality, archetype, meaning, tension, explanation, allTied,
+    everyday: allTied ? "All five tied" : styles[first].name + (top.length > 1 ? " (tie)" : ""),
+    insight, action: styles[practice].action};
 }
