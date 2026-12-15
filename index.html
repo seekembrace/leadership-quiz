@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>What Kind of Leader Do You Want to Become?</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Leadership Compass | Your future leadership</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#appMain">Skip to assessment</a>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand-pill">Live Leadership Assessment</div>
-      <div class="progress-meta" id="progressMeta">Part 1 of 6</div>
+      <button type="button" class="brand-pill" aria-label="Leadership Compass">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Leadership Compass</span>
+      </button>
+      <div class="progress-meta" id="progressMeta" aria-live="polite">Part 1 of 6</div>
     </header>
 
-    <div class="progress-track" aria-hidden="true">
+    <div class="progress-track" role="progressbar" aria-label="Responses completed" id="progressTrack" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 of 12 responses complete">
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <main id="appMain" class="main-card" aria-live="polite"></main>
+    <main id="appMain" class="main-card" tabindex="-1"></main>
+    <div id="interactionStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <footer class="app-footer">
-      <span>100% anonymous · Auto-saved on your device</span>
+      <span id="saveStatus">Answers stay in this browser · Saved automatically</span>
       <div class="footer-actions">
         <button type="button" class="link-btn" id="btnReset">Reset</button>
       </div>
@@ -38,7 +40,7 @@
         <button type="button" class="icon-close" id="btnClosePresenter" aria-label="Close">✕</button>
       </div>
       <p class="modal-sub">
-        Use these tools to test the full flow, customize slide unlock codes, or copy per-part QR links.
+        Preview the full flow or copy the links for your slide QR codes.
       </p>
 
       <div class="presenter-block">
@@ -59,6 +61,7 @@
     </div>
   </div>
 
+  <noscript><p>This reflection needs JavaScript. Enable it, then refresh this page.</p></noscript>
   <script type="module" src="app.js"></script>
 </body>
 </html>

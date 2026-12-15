@@ -1,39 +1,23 @@
-# Live Leadership Assessment Web App (v3)
+# Leadership Compass — audience edition
 
-A zero-dependency, mobile-first web app built for a 45-minute live leadership presentation (**11 presenters**, **5 classic leadership styles**).
+One canonical app lives at the root. `leadership-quiz/index.html` redirects old links to it, preserving query parameters and fragments. Publish the **whole root folder**, not the redirect folder.
 
-## What's New in v3
-1. **Audience-Tailored Prompts & Clean Report Output (`localStorage` key `leadership_quiz_v3`):**
-   - Balances leading teams with study/work habits across all 10 trade-off Likert questions (`1–5`).
-   - Removes raw numbers from the Leadership Report banner, Radar labels, and copied text so attendees focus on profile insights rather than score-chasing.
-   - Includes the reflection disclaimer: *"A reflection exercise, not a validated assessment."*
-2. **Part 6: Tap-to-Rank + 48-Hour Crunch Instinct:**
-   - **Q1 (Tap-to-Rank):** Attendees tap all 5 leadership principles in priority order (`1–5`, tapping again removes and renumbers; includes **Clear order**).
-   - **Q2 (Crunch Move):** Captures first instinct when a team assignment is 48 hours from deadline.
-   - **Deterministic Scoring:** Style score = sum of its two Likert items (`2–10`). Ties are broken strictly by Q1 rank order (zero bonuses/penalties, zero unresolved ties). Q2 crunch is not scored—it is compared against the Dominant style alongside a tailored `CRUNCH_LINES` reflection.
-3. **Hooked Pacing & Slide Unlock Codes:**
-   - **Part 1 — Transformational:** Open at start
-   - **Part 2 — Autocratic:** `DECIDE` (`?part=2&code=DECIDE`)
-   - **Part 3 — Democratic:** `LISTEN` (`?part=3&code=LISTEN`)
-   - **Part 4 — Transactional:** `METRICS` (`?part=4&code=METRICS`)
-   - **Part 5 — Laissez-Faire:** `TRUST` (`?part=5&code=TRUST`)
-   - **Part 6 — Priorities & Crunch:** `VENN` (`?part=6&code=VENN`)
-   - Unlocking Part `N` automatically unlocks `1..N` so latecomers can navigate back smoothly.
-4. **20-Pair Synergy Matrix & 4-Tier CEO Matcher:**
-   - All 20 ordered Dominant + Supporting pairs map to an archetype, **Your Leadership Edge & Watch-Out**, and **Exact Match / Mirror Match / Closest Dominant Match** across Global and Indian CEOs.
-   - Includes **One thing to try** on the Blind Spot card and one-tap **Copy My Profile** + `@media print` styling.
+Run `python -m http.server 8080` from the root, then visit http://localhost:8080. Static hosting works; no dependencies, build, external fonts, or backend are needed.
 
----
+## Live flow
 
-## Hidden Presenter Controls
-- **5-Tap Trigger:** Tap the `"Live Leadership Assessment"` pill in the top-left **5 times within 3 seconds**.
-- **Presenter URL:** Open `https://your-hosted-url/?presenter=1` to toggle **Demo Mode** or copy per-part QR deep-links.
+Ten short team-focused statements, five ranked priorities, and one deadline scenario. About five minutes of interaction spread across the presentation. The profile describes the leader the participant **wants to become**. It is not a validated assessment or a measure of leadership skill.
 
----
+Part 1 is open. Codes for parts 2–6: **DECIDE, LISTEN, METRICS, TRUST, VENN**. Codes pace the session; they are not security controls. A later QR link unlocks earlier parts for late arrivals. Open `?presenter=1` or tap the brand five times within three seconds for demo mode and copyable QR URLs. Links must use the same host/browser to keep saved answers.
 
-## 60-Second Free Hosting & Local Testing
-- Host statically by dropping this folder onto [app.netlify.com/drop](https://app.netlify.com/drop) or pushing to GitHub Pages / Vercel.
-- Run locally:
-  ```powershell
-  python -m http.server 8080
-  ```
+Each style sums its two ratings (2–10). Final ranking breaks ties only. Ties are explained on screen, including equal ratings across all styles. The deadline scenario does not change scores. All 20 ordered style combinations have reflection content. Case-study connections are illustrative, not personality matches.
+
+The main result contains two preferences and one experiment. Optional details contain the chart, combination lens, deadline reflection, and presentation connections. Copy produces a short aspirational summary. Save/print includes optional detail.
+
+## Persistence and accessibility
+
+Validated progress uses `leadership_compass_v4` in local storage. Earlier `leadership_quiz_v3` answers are deliberately not imported because the questions changed. Old data is left intact. Saving failures display a keep-this-tab-open notice. Reset clears only this edition’s progress.
+
+Selections retain keyboard focus. Navigation focuses the heading. Ranking and copying announce concise updates. Presenter controls support Escape, focus trapping, and focus return. Motion respects device preferences. Clipboard failures are reported rather than shown as success.
+
+No answer data is sent by the app. Hosting providers may keep normal request logs. Test the deployed QR links and printing on the devices used for the event.

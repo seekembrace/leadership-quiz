@@ -1,10 +1,10 @@
 export const INTRO_TEXT =
-  "Answer for the leader you want to become, at work, in a team and through your CA Final year. All five styles are valid. After each part, wait for the next case study.";
+  "Picture yourself leading a team. Choose who you want to become; you can change your answers.";
 
 export const SCALE_LEGEND =
-  "1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree";
+  "How much do you agree? 1 = Strongly disagree · 5 = Strongly agree";
 
-export const SCALE_TINY = ["Str. Dis.", "Disagree", "Neutral", "Agree", "Str. Agr."];
+export const SCALE_TINY = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
 
 export const STYLES = [
   {
@@ -14,21 +14,19 @@ export const STYLES = [
     shortName: "Transform.",
     unlockCode: null, // Part 1 is open from the start
     caseCue: "Case lens: Satya Nadella / Dr. Lisa Su / N. Chandrasekaran — Vision & Reinvention",
-    growthEdge: "Ensure big-picture ambition stays anchored to quarterly execution and team bandwidth.",
     blindSpotCost:
-      "Neglecting Transformational leadership traps strong execution inside a shrinking market—teams optimize yesterday's product until a disruptive competitor makes it obsolete.",
-    borrowHabit:
-      "Before your next plan, ask what you want it to have changed a year from now.",
+      "Without stepping back to question the bigger picture, you can work relentlessly on a plan that no longer leads where you actually want to go.",
+    borrowHabit: "At your next team meeting, finish this sentence together: “Our work matters because…”",
     questions: [
       {
         id: "t1",
         prompt:
-          "As a leader, I would rather spend energy rallying people around a 5-year vision than optimizing today's routine workflows.",
+          "I want to help my team see a bigger purpose behind our work.",
       },
       {
         id: "t2",
         prompt:
-          "If my study approach feels comfortable but isn't getting me where I want to be, I am willing to rebuild it mid-year.",
+          "I want to help my team try a new approach when the old one stops working.",
       },
     ],
   },
@@ -39,21 +37,19 @@ export const STYLES = [
     shortName: "Autocratic",
     unlockCode: "DECIDE",
     caseCue: "Case lens: Elon Musk / Bhavish Aggarwal — Crisis Command & Single-Point Ownership",
-    growthEdge: "Invite structured dissent on non-urgent decisions so senior talent doesn't disengage.",
     blindSpotCost:
-      "Avoiding directive authority when speed matters causes endless committees, blurred accountability, and fatal hesitation during turnaround or safety crises.",
-    borrowHabit:
-      "Next time a group stalls, propose the deadline yourself.",
+      "Avoiding a firm call when time is tight lets debates drag on, blurs ownership, and stalls progress right when speed matters most.",
+    borrowHabit: "For one urgent team decision, name the owner, make the call, and explain why.",
     questions: [
       {
         id: "a1",
         prompt:
-          "When stakes are high and time is short, I prefer making the call myself rather than pausing to build group consensus.",
+          "When time is short, I want to make the final call for my team.",
       },
       {
         id: "a2",
         prompt:
-          "I perform best with firm daily deadlines that I alone am accountable for, rather than flexible, mood-based schedules.",
+          "When a decision is urgent, I want to give my team clear instructions.",
       },
     ],
   },
@@ -64,21 +60,19 @@ export const STYLES = [
     shortName: "Democratic",
     unlockCode: "LISTEN",
     caseCue: "Case lens: Indra Nooyi / Roshni Nadar Malhotra — Collective Buy-In & Human Connection",
-    growthEdge: "Pair inclusive listening with clear decision deadlines so consensus never turns into delay.",
     blindSpotCost:
-      "Skipping participative listening isolates the top executive in an echo chamber—front-line warnings get buried and your best independent thinkers quietly walk out.",
-    borrowHabit:
-      "Before locking a plan, ask one person where it could break.",
+      "Skipping outside views traps you in your own assumptions—blind spots go unchallenged and teammates stop speaking up with better ideas.",
+    borrowHabit: "Before your next team decision, ask: “What view are we missing?”",
     questions: [
       {
         id: "d1",
         prompt:
-          "I would rather slow down a major decision to hear opposing views and earn genuine buy-in than move fast unilaterally.",
+          "Before a major decision, I want to hear different views from my team.",
       },
       {
         id: "d2",
         prompt:
-          "I understand things better through discussion and feedback than by working them out alone.",
+          "I want my team to help shape the plans we will carry out together.",
       },
     ],
   },
@@ -89,21 +83,19 @@ export const STYLES = [
     shortName: "Transact.",
     unlockCode: "METRICS",
     caseCue: "Case lens: Mary Barra / Falguni Nayar — Capital Rigor & Unit Economics",
-    growthEdge: "Leave protected room for long-horizon R&D that takes years to show short-term ROI.",
     blindSpotCost:
       "Without clear targets and honest measurement, teams stay busy on work that feels good instead of what actually moves results.",
-    borrowHabit:
-      "Pick one number, such as a mock score, and check it weekly.",
+    borrowHabit: "Agree one clear team target and a time to check progress this week.",
     questions: [
       {
         id: "x1",
         prompt:
-          "I prefer judging my exam readiness by hard numbers (mock scores, error logs) rather than how confident I feel.",
+          "I want to agree clear targets with my team and check our progress.",
       },
       {
         id: "x2",
         prompt:
-          "I am willing to shut down an exciting project the team loves if its numbers stop making sense.",
+          "I want to recognise good work using clear, agreed expectations.",
       },
     ],
   },
@@ -114,21 +106,19 @@ export const STYLES = [
     shortName: "Laissez-F.",
     unlockCode: "TRUST",
     caseCue: "Case lens: Warren Buffett (Tribute) / Nithin Kamath — Delegated Autonomy & Trust",
-    growthEdge: "Keep lightweight early-warning check-ins so autonomy never masks hidden operational drift.",
     blindSpotCost:
       "If you hold on to every task, work waits for you and others stop taking ownership.",
-    borrowHabit:
-      "Hand one task to someone else and let them do it their way.",
+    borrowHabit: "Give a teammate one task. Agree the outcome and deadline, then let them choose the method.",
     questions: [
       {
         id: "l1",
         prompt:
-          "Once I trust someone's competence, I prefer letting them do it their way, even when I believe my method is better.",
+          "I want to give capable teammates freedom to choose how they work.",
       },
       {
         id: "l2",
         prompt:
-          "I work best with freedom to follow my focus and energy, rather than an hour-by-hour timetable.",
+          "Once we agree the goal, I want teammates to make day-to-day decisions.",
       },
     ],
   },
@@ -200,252 +190,266 @@ export const SYNERGY_MATRIX = {
   // 1. Transformational Dominant (4)
   transformational__autocratic: {
     archetype: "The Disciplined Visionary",
-    edge: "You pair a bold 5-year technological or market bet with relentless roadmap execution. Where pure visionaries drift into slideware, your directive gear turns moonshots into shipped products on deadline.",
-    tension: "High-intensity sprints paired with shifting strategic bets can burn out reliable operators if expectations aren't paced.",
+    dimensions: {
+      decisions: "Decisive on big bets",
+      direction: "Bold vision, tight deadlines",
+      people: "Hands-on accountability",
+      horizon: "Long-term change",
+    },
+    edge: "You may aim to pair an ambitious long-term direction with firm, no-excuses follow-through. A possible strength of this combination is turning big ideas into finished milestones on schedule instead of letting them stay abstract.",
+    tension: "Shifting priorities at high sprint speed can wear out steady teammates if you rarely pause to explain why a target moved.",
   },
   transformational__democratic: {
     archetype: "The Culture Architect",
-    edge: "You win long-term reinvention by rewriting culture first—replacing silos with psychological safety and shared curiosity. People follow your leaps because they helped shape the path.",
-    tension: "Seeking broad consensus before every pivot can slow down urgent competitive moves when windows close fast.",
+    dimensions: {
+      decisions: "Consultative then bold",
+      direction: "Co-created future",
+      people: "High-trust collaboration",
+      horizon: "Long-term change",
+    },
+    edge: "You may aim to drive major change by building trust and shared curiosity first. A possible strength of this combination is bringing people willingly through big shifts because they helped shape the path.",
+    tension: "Waiting for broad agreement before every adjustment can slow down urgent moves when timing matters.",
   },
   transformational__transactional: {
     archetype: "The Pragmatic Pioneer",
-    edge: "You fund big future S-curves with ruthless unit-economics discipline today. Your team knows bold bets still have to earn their keep through measurable customer value and ROI.",
-    tension: "Early experimental R&D can be starved too soon if short-term financial hurdles trigger before a new bet matures.",
+    dimensions: {
+      decisions: "Evidence-backed bets",
+      direction: "Exploratory with scorecards",
+      people: "Outcome-focused",
+      horizon: "Long-term with weekly checks",
+    },
+    edge: "You may aim to pair forward-looking bets with clear weekly scorecards today. A possible strength of this combination is proving new ideas with tangible results instead of relying on hype alone.",
+    tension: "Early experiments can get cut too quickly if short-term numbers are judged before a new approach has time to click.",
   },
   transformational__laissezFaire: {
     archetype: "The North-Star Enabler",
-    edge: "You set an unmistakable 5-year destination and get out of elite builders' way to invent the route. Top researchers and founders thrive under your high-horizon trust.",
-    tension: "Without tighter operational checkpoints, separate teams may interpret your grand vision in incompatible ways.",
+    dimensions: {
+      decisions: "Big-picture, hands-off",
+      direction: "Exploratory direction",
+      people: "High autonomy",
+      horizon: "Long-term change",
+    },
+    edge: "You may aim to set a compelling destination and leave capable teammates free to invent how to reach it. A possible strength of this combination is attracting self-starters who do their best work without hovering.",
+    tension: "Without a few shared checkpoints, independent teammates can pull toward incompatible versions of your vision.",
   },
 
   // 2. Autocratic Dominant (4)
   autocratic__transformational: {
     archetype: "The Moonshot Commander",
-    edge: "Your default is decisive top-down command, but an audacious world-changing mission keeps A-players rallying behind tough deadlines. People tolerate your intensity because the goal feels historic.",
-    tension: "Treating every routine operational snag like an existential emergency exhausts teams and drives away seasoned executives.",
+    dimensions: {
+      decisions: "Fast solo calls",
+      direction: "Structured around a big goal",
+      people: "Direct command",
+      horizon: "Urgent push, big horizon",
+    },
+    edge: "You may aim to move quickly with clear top-down calls while anchoring the group to a goal worth stretching for. A possible strength of this combination is getting people behind tough deadlines because the destination feels meaningful.",
+    tension: "Treating every routine hiccup like an urgent crisis can exhaust your team and discourage thoughtful pushback.",
   },
   autocratic__democratic: {
     archetype: "Debate Hard, Decide Solo",
-    edge: "You genuinely invite candid pushback before the clock runs out—then absorb the dissent, make the final call clearly, and move with zero ambiguity.",
-    tension: "If teams suspect you've already made up your mind before listening, your participative sessions can feel performative.",
+    dimensions: {
+      decisions: "Decisive after input",
+      direction: "Structured after debate",
+      people: "Candid then directive",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to invite honest pushback before the clock runs out, then absorb what you heard and make a clean call. A possible strength of this combination is combining sharp error-checking with zero confusion about who owns the final step.",
+    tension: "If teammates sense you already decided before asking, discussion starts feeling like a formality.",
   },
   autocratic__transactional: {
     archetype: "The Turnaround Enforcer",
-    edge: "In bleeding or distressed businesses, your pairing is lethal in the best way: crisp financial scorecards tell you exactly what to cut, and firm command executes the reset fast.",
-    tension: "Leading primarily through mandates and numbers can drain intrinsic motivation once the crisis stabilizes into growth mode.",
+    dimensions: {
+      decisions: "Unilateral and data-led",
+      direction: "Structured execution",
+      people: "Hands-on accountability",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to spot weak numbers fast and act immediately to cut wasted effort. A possible strength of this combination is rescuing slipping timelines or struggling teams through crisp standards and rapid resets.",
+    tension: "Leaning only on mandates and scorecards can drain energy and initiative once the crunch passes.",
   },
   autocratic__laissezFaire: {
     archetype: "Tight Frame, Free Hands",
-    edge: "You draw hard, non-negotiable boundaries around deadlines and core standards—then leave trusted lieutenants completely alone to execute inside that box.",
-    tension: "Sudden shifts between total hands-off autonomy and sharp top-down overrides can whiplash managers who misread your red lines.",
+    dimensions: {
+      decisions: "Clear solo boundaries",
+      direction: "Fixed targets, open methods",
+      people: "Empowering with guardrails",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to lock non-negotiable deadlines and standards upfront, then step back and let trusted owners run. A possible strength of this combination is giving strong people real freedom inside unambiguous boundaries.",
+    tension: "Sudden switches between total hands-off trust and sharp overrides can catch teammates off guard if your red lines aren't stated early.",
   },
 
   // 3. Democratic Dominant (4)
   democratic__transformational: {
     archetype: "The Purpose Unifier",
-    edge: "You connect deep human care and cross-functional listening to an energizing multi-year transformation. Stakeholders stick through painful multi-year shifts because trust stays intact.",
-    tension: "Avoiding direct conflict with vocal holdouts can stretch restructuring timelines longer than markets tolerate.",
+    dimensions: {
+      decisions: "Consultative alignment",
+      direction: "Shared long-term direction",
+      people: "Warm and empowering",
+      horizon: "Long-term change",
+    },
+    edge: "You may aim to connect genuine listening and care for people to an energizing shared purpose. A possible strength of this combination is keeping groups united through demanding, multi-month pushes.",
+    tension: "Avoiding direct friction with holdouts can stretch tough decisions longer than the schedule allows.",
   },
   democratic__autocratic: {
     archetype: "The Decisive Steward",
-    edge: "Collaboration is your natural home, yet when a crisis hits or debate stalls, you switch smoothly into decisive command. Your team grants you emergency authority because you earned their respect in peacetime.",
-    tension: "Holding off on the directive switch too long during fast-moving disruptions can leave teams waiting for clarity.",
+    dimensions: {
+      decisions: "Consultative then decisive",
+      direction: "Collaborative with firm stops",
+      people: "Respectful and firm",
+      horizon: "Balanced near and long",
+    },
+    edge: "You may aim to lead through open discussion in calm weeks, then switch cleanly into firm direction when debate stalls. A possible strength of this combination is earning the goodwill that makes people back your tough calls.",
+    tension: "Waiting a beat too long to make the directive switch during fast-moving crunches can leave teammates waiting for clarity.",
   },
   democratic__transactional: {
     archetype: "The Accountable Partner",
-    edge: "You build warm, inclusive teams while holding everyone—including yourself—to clear, objective scorecards. Fairness and hard metrics reinforce each other instead of fighting.",
-    tension: "Balancing empathy with tough performance cuts creates personal stress when high-relationship teammates miss targets.",
+    dimensions: {
+      decisions: "Consultative and objective",
+      direction: "Co-designed metrics",
+      people: "Supportive yet measured",
+      horizon: "Near-term discipline",
+    },
+    edge: "You may aim to build supportive, inclusive teams while holding everyone—yourself included—to honest, visible standards. A possible strength of this combination is pairing fairness and warmth with dependable results.",
+    tension: "Calling out missed commitments feels personally taxing when you value close working relationships.",
   },
   democratic__laissezFaire: {
     archetype: "The High-Trust Collective",
-    edge: "You empower mature, self-directed teams to co-create strategy and run their domains with minimal hierarchy. Intrinsic ownership and retention tend to be remarkably high.",
-    tension: "When a weak performer or urgent cross-team deadlock appears, shared trust can delay hard intervention.",
+    dimensions: {
+      decisions: "Consensus-oriented",
+      direction: "Exploratory and shared",
+      people: "Highly empowering",
+      horizon: "Steady long-term",
+    },
+    edge: "You may aim to give thoughtful teammates room to shape priorities and manage their own work with minimal hierarchy. A possible strength of this combination is high ownership and low friction in mature peer groups.",
+    tension: "When a teammate slips or two groups deadlock, shared trust can delay the firm nudge needed to get unstuck.",
   },
 
   // 4. Transactional Dominant (4)
   transactional__transformational: {
     archetype: "The Disciplined Scaler",
-    edge: "Hard unit economics fund your long-term reinvention—you only scale big bets once the numbers prove real customer pull. Investors trust your vision because your math works.",
-    tension: "Over-indexing on near-term payback can underinvest in moonshots whose returns only show up in years four or five.",
+    dimensions: {
+      decisions: "Metric-tested bets",
+      direction: "Structured growth path",
+      people: "Clarity on outcomes",
+      horizon: "Steady long-term build",
+    },
+    edge: "You may aim to back bigger ideas only after the basic numbers prove out. A possible strength of this combination is earning lasting credibility because your ambition rests on verifiable progress.",
+    tension: "Over-relying on quick wins can starve bold improvements that take months before showing up in scores.",
   },
   transactional__autocratic: {
     archetype: "The Capital Guardian",
-    edge: "You combine razor-sharp ROI hurdles with the nerve to pull the plug unilaterally when capital burns. Unprofitable markets and bloated projects don't survive long on your watch.",
-    tension: "Cutting bets abruptly without bringing the builders along can breed risk-aversion across the product bench.",
+    dimensions: {
+      decisions: "Fast, metric-driven calls",
+      direction: "Strict structured targets",
+      people: "Hands-on standards",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to pair sharp performance tracking with the nerve to pull the plug fast when effort isn't paying off. A possible strength of this combination is protecting time and energy from low-return busywork.",
+    tension: "Cutting projects abruptly without walking teammates through the reasoning can make people hesitant to propose fresh ideas.",
   },
   transactional__democratic: {
     archetype: "The Transparent Operator",
-    edge: "You keep score rigorously, yet invite the team to co-design the KPIs and surface operational realities honestly. Metrics become a shared scoreboard rather than a fear weapon.",
-    tension: "Debating target fairness across diverse units can slow down urgent resource reallocations in downturns.",
+    dimensions: {
+      decisions: "Consultative on targets",
+      direction: "Shared scoreboard",
+      people: "Fair and collaborative",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to track progress rigorously while inviting teammates to co-design the goals and talk honestly about bottlenecks. A possible strength of this combination is turning numbers into a shared tool rather than pressure.",
+    tension: "Debating whether every target is perfectly fair can delay urgent shifts when a deadline closes in.",
   },
   transactional__laissezFaire: {
     archetype: "The Scorecard Capitalist",
-    edge: "You run a clean contract: hit agreed financial and risk guardrails, and you get complete operational freedom. Strong general managers love the clarity without micromanagement.",
-    tension: "Relying purely on lagging financial numbers can miss cultural rot or technical debt building inside quiet units.",
+    dimensions: {
+      decisions: "Delegated inside targets",
+      direction: "Clear goals, free methods",
+      people: "Empowering with guardrails",
+      horizon: "Immediate execution",
+    },
+    edge: "You may aim to agree on clear outcomes and boundaries upfront, then step back completely on day-to-day methods. A possible strength of this combination is giving capable people clarity without micromanaging.",
+    tension: "Relying only on end-of-week numbers can miss early signs of burnout or quiet misunderstandings inside the work.",
   },
 
   // 5. Laissez-Faire Dominant (4)
   laissezFaire__transformational: {
     archetype: "The Venture Patron",
-    edge: "You back high-caliber leaders behind an inspiring long-term thesis and give them room to build without headquarters friction. You scale through elite founders rather than central control.",
-    tension: "Without shared guardrails, autonomous teams can pull the broader organization in fragmented strategic directions.",
+    dimensions: {
+      decisions: "Hands-off empowerment",
+      direction: "Exploratory and vision-led",
+      people: "Deeply empowering",
+      horizon: "Long-term change",
+    },
+    edge: "You may aim to rally capable people around an inspiring long-term thesis and step back so they can build without needless check-ins. A possible strength of this combination is multiplying talent rather than centralizing control.",
+    tension: "Without periodic alignment, autonomous teammates can drift in slightly different strategic directions.",
   },
   laissezFaire__autocratic: {
     archetype: "Hands-Off Until It Burns",
-    edge: "Day to day, your best operators enjoy total runway—but the moment existential risk, ethics, or cash thresholds trip, you step in decisively and fix it.",
-    tension: "Rare, sudden interventions can shock autonomous teams if the exact tripwires weren't spelled out upfront.",
+    dimensions: {
+      decisions: "Delegated until threshold",
+      direction: "Light frame, hard stop",
+      people: "Empowering until crunch",
+      horizon: "Flexible then urgent",
+    },
+    edge: "You may aim to leave strong people completely alone day to day, yet step in decisively the moment quality, ethics, or deadlines cross a line. A possible strength of this combination is calm trust paired with a real safety net.",
+    tension: "Sudden interventions can surprise teammates if you didn't spell out your exact escalation triggers ahead of time.",
   },
   laissezFaire__democratic: {
     archetype: "The Servant Enabler",
-    edge: "You pair radical day-to-day autonomy with open-door transparency and zero arbitrary sales quotas. People protect the customer and the culture because no one is gaming internal politics.",
-    tension: "Lack of formal targets and top-down urgency can make pivoting slow when external regulation or competition shifts overnight.",
+    dimensions: {
+      decisions: "Consultative and delegated",
+      direction: "Exploratory and open",
+      people: "High-trust empowering",
+      horizon: "Steady long-term",
+    },
+    edge: "You may aim to combine wide day-to-day freedom with open communication and low hierarchy. A possible strength of this combination is building calm, honest environments where people look out for the work without internal politics.",
+    tension: "Without firm deadlines or a sharp push, teams can move slowly when external rules or schedules change suddenly.",
   },
   laissezFaire__transactional: {
     archetype: "The Architect of Autonomy",
-    edge: "You separate operating freedom from capital discipline—business heads own every daily decision while you centrally guard ROE, moats, and long-term capital allocation.",
-    tension: "Trusting strong numbers and trusted partners too passively can mask hidden underwriting, brand, or operational decay.",
+    dimensions: {
+      decisions: "Delegated with reviews",
+      direction: "Structured guardrails",
+      people: "Empowering with guardrails",
+      horizon: "Long-term consistency",
+    },
+    edge: "You may aim to separate daily execution freedom from clear outcome reviews—teammates own how they work while you watch core benchmarks and risk. A possible strength of this combination is scaling trust cleanly without losing discipline.",
+    tension: "Trusting strong past track records too passively can hide slow drift until a major milestone is already at risk.",
   },
 };
 
 // Exact CEO profiles from our verified 2026 research dossiers
 export const CEO_MATCHES = {
   global: [
-    {
-      name: "Satya Nadella",
-      company: "Microsoft (Chairman & CEO)",
-      dominant: "transformational",
-      supporting: "democratic",
-      notThis: "laissezFaire",
-      summary: "Paired a $300B-to-$3T+ Cloud & AI pivot with a 'learn-it-all' collaborative culture.",
-      cautionEdge: "Shadow side: Rolling 2023–2025 layoffs (25,000+ roles) alongside AI capex strained morale and drew security/QA scrutiny.",
-    },
-    {
-      name: "Dr. Lisa Su",
-      company: "AMD (Chair & CEO)",
-      dominant: "transformational",
-      supporting: "autocratic",
-      notThis: "laissezFaire",
-      summary: "Bet AMD on Zen & AI infrastructure while enforcing ruthless, on-time engineering roadmaps.",
-      cautionEdge: "Shadow side: Laser focus on hardware silicon left AMD playing multi-year catch-up on its ROCm AI software moat.",
-    },
-    {
-      name: "Elon Musk",
-      company: "Tesla & SpaceX (CEO)",
-      dominant: "autocratic",
-      supporting: "transformational",
-      notThis: "democratic",
-      summary: "Enforces top-down simplification ('The Algorithm') anchored to multi-planetary moonshots.",
-      cautionEdge: "Shadow side: Unilateral overnight cuts—like firing the ~500-person Supercharger team in 2024—can damage core strategic moats.",
-    },
-    {
-      name: "Indra Nooyi",
-      company: "PepsiCo (Former Chairman & CEO)",
-      dominant: "democratic",
-      supporting: "transformational",
-      notThis: "autocratic",
-      summary: "Wrote 400+ letters to executives' parents while pivoting PepsiCo's portfolio (+162% TSR).",
-      cautionEdge: "Shadow side: Long-horizon consensus and portfolio shifts invited fierce 2013–2015 activist pressure over lagging soda volume.",
-    },
-    {
-      name: "Mary Barra",
-      company: "General Motors (Chair & CEO)",
-      dominant: "transactional",
-      supporting: "autocratic",
-      notThis: "laissezFaire",
-      summary: "Cut unprofitable regions & Cruise burn with strict ROI hurdles and crisis command.",
-      cautionEdge: "Shadow side: Heavy early autonomous bets burned billions at Cruise before the pullback, while shifting EV timelines forced costly resets.",
-    },
-    {
-      name: "Warren Buffett (Tribute)",
-      company: "Berkshire Hathaway (CEO 1965–2025)",
-      dominant: "laissezFaire",
-      supporting: "transactional",
-      notThis: "democratic",
-      summary: "Gave 70+ operating CEOs full autonomy while centrally guarding ROE and capital allocation.",
-      cautionEdge: "Shadow side: Hands-off partner trust led to costly blind spots—most notably Gen Re liabilities and overpaying for Kraft Heinz.",
-    },
+    { name: "Satya Nadella", dominant: "transformational", supporting: "democratic" },
+    { name: "Lisa Su", dominant: "transformational", supporting: "transactional" },
+    { name: "Elon Musk", dominant: "autocratic", supporting: "transformational" },
+    { name: "Indra Nooyi", dominant: "democratic", supporting: "transformational" },
+    { name: "Mary Barra", dominant: "transactional", supporting: "democratic" },
+    { name: "Warren Buffett", dominant: "laissezFaire", supporting: "transactional" },
   ],
   indian: [
-    {
-      name: "N. Chandrasekaran",
-      company: "Tata Sons (Chairman)",
-      dominant: "transformational",
-      supporting: "democratic",
-      notThis: "autocratic",
-      summary: "Leads Tata's Air India, EV & semiconductor transformation by empowering group CEOs.",
-      cautionEdge: "Shadow side: Air India remains a multi-year turnaround, and two Tata Trusts have challenged his September 2026 reappointment in the Bombay High Court.",
-    },
-    {
-      name: "Bhavish Aggarwal",
-      company: "Ola Electric (Chairman & MD)",
-      dominant: "autocratic",
-      supporting: "transformational",
-      notThis: "democratic",
-      summary: "Drives rapid unilateral pivots and cost resets around India's EV & battery moonshot.",
-      cautionEdge: "Shadow side: Hyper-aggressive launch speed outran after-sales capacity, triggering a 2024–2025 service crisis that dented brand trust.",
-    },
-    {
-      name: "Roshni Nadar Malhotra",
-      company: "HCLTech (Chairperson)",
-      dominant: "democratic",
-      supporting: "transformational",
-      notThis: "autocratic",
-      summary: "Champions collaborative governance while decoupling AI/IP revenue from headcount.",
-      cautionEdge: "Shadow side: Balancing long-term AI/IP investments with traditional services margins stays a tightrope during muted global IT cycles.",
-    },
-    {
-      name: "Falguni Nayar",
-      company: "Nykaa (Founder, MD & CEO)",
-      dominant: "transactional",
-      supporting: "autocratic",
-      notThis: "laissezFaire",
-      summary: "Built a rare profitable e-commerce unicorn through strict unit economics and detail focus.",
-      cautionEdge: "Shadow side: A 2022 5:1 bonus share issue timed before pre-IPO lock-in expiry drew institutional criticism over market optics.",
-    },
-    {
-      name: "Nithin Kamath",
-      company: "Zerodha (Founder & CEO)",
-      dominant: "laissezFaire",
-      supporting: "democratic",
-      notThis: "autocratic",
-      summary: "Built India's most profitable bootstrapped retail brokerage with ~1,000 staff, zero sales quotas, and open transparency.",
-      cautionEdge: "Shadow side: Heavy concentration in active F&O trading left revenues exposed when SEBI tightened derivative rules in late 2024.",
-    },
+    { name: "N. Chandrasekaran", dominant: "transformational", supporting: "transactional" },
+    { name: "Bhavish Aggarwal", dominant: "autocratic", supporting: "transformational" },
+    { name: "Roshni Nadar Malhotra", dominant: "democratic", supporting: "transformational" },
+    { name: "Falguni Nayar", dominant: "transactional", supporting: "autocratic" },
+    { name: "Nithin Kamath", dominant: "laissezFaire", supporting: "democratic" },
   ],
 };
 
-function styleName(styleId) {
-  return STYLES.find((s) => s.id === styleId)?.name || styleId;
-}
+export const validRating = value => Number.isInteger(value) && value >= 1 && value <= 5;
 
 export function classifySpread(spread) {
-  if (spread <= 2) {
-    return {
-      label: "Situational All-Rounder",
-      description:
-        "Your scores sit within a tight band—you're aiming to flex across all five styles. Your real test will be reading the room fast enough to switch.",
-    };
-  }
-  if (spread >= 5) {
-    return {
-      label: "High-Conviction Specialist",
-      description:
-        "You have a sharp, unmistakable leadership signature—high clarity on your strengths, with a wider blind spot to guard.",
-    };
-  }
-  return {
-    label: "Balanced Strategist",
-    description:
-      "You lead with clear primary instincts while keeping enough range to borrow other gears when needed.",
-  };
+  if (spread <= 2) return { label: "Closely grouped preferences", description: "Your ratings are similar across the five approaches. This does not measure your ability to switch between them." };
+  if (spread >= 5) return { label: "More distinct preferences", description: "You favoured some approaches more strongly in this exercise. Every approach can still be useful." };
+  return { label: "Some separation in preferences", description: "Some approaches appealed to you more than others in this exercise." };
 }
 
 // Pure v3 scoring engine: sum of two ratings (2-10), ties broken strictly by rankOrder
 export function computeProfile(answers = {}, rankOrder = []) {
   const rows = STYLES.map((style) => {
-    const qA = answers[style.questions[0].id] || 0;
-    const qB = answers[style.questions[1].id] || 0;
+    const qA = validRating(answers?.[style.questions[0].id]) ? answers[style.questions[0].id] : 0;
+    const qB = validRating(answers?.[style.questions[1].id]) ? answers[style.questions[1].id] : 0;
     return {
       style,
       raw: qA + qB,
@@ -473,49 +477,16 @@ export function computeProfile(answers = {}, rankOrder = []) {
     supporting,
     notThis,
     spreadProfile,
+    hasTies: new Set(rows.map(row => row.raw)).size < rows.length,
+    allTied: rows.every(row => row.raw === rows[0].raw),
     synergy,
   };
 }
 
-// 4-tier deterministic CEO Matcher
-export function findCeoMatch(dominantId, supportingId, notThisId, poolKey = "global") {
+// Illustrative connection to the presentation, not a personality match.
+export function findCeoMatch(dominantId, supportingId, _leastId, poolKey = "global") {
   const pool = CEO_MATCHES[poolKey] || CEO_MATCHES.global;
-
-  const exact = pool.find((c) => c.dominant === dominantId && c.supporting === supportingId);
-  if (exact) {
-    return {
-      matchType: "exact",
-      badge: "Exact Match",
-      ceo: exact,
-      contrastNote: "",
-    };
-  }
-
-  const mirror = pool.find((c) => c.dominant === supportingId && c.supporting === dominantId);
-  if (mirror) {
-    return {
-      matchType: "mirror",
-      badge: "Mirror Match",
-      ceo: mirror,
-      contrastNote: `You share the exact same two leadership gears as ${mirror.name}, just with reversed lead emphasis.`,
-    };
-  }
-
-  const domBlind = pool.find((c) => c.dominant === dominantId && c.notThis === notThisId);
-  if (domBlind) {
-    return {
-      matchType: "dominant_blindspot",
-      badge: "Closest Dominant Match",
-      ceo: domBlind,
-      contrastNote: `Like ${domBlind.name}, your primary engine is ${styleName(dominantId)} and you share a ${styleName(notThisId)} blind spot—but where they lean on ${styleName(domBlind.supporting)}, you pair it with ${styleName(supportingId)}.`,
-    };
-  }
-
-  const domOnly = pool.find((c) => c.dominant === dominantId) || pool[0];
-  return {
-    matchType: "dominant",
-    badge: "Closest Dominant Match",
-    ceo: domOnly,
-    contrastNote: `Like ${domOnly.name}, your primary engine is ${styleName(dominantId)}—but where they lean on ${styleName(domOnly.supporting)}, you pair it with ${styleName(supportingId)}.`,
-  };
+  const exact = pool.find(c => c.dominant === dominantId && c.supporting === supportingId);
+  const ceo = exact || pool.find(c => c.dominant === dominantId) || pool[0];
+  return { ceo, badge: exact ? "Two approaches in common" : "One approach in common" };
 }

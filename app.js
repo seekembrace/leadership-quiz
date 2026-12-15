@@ -1,4 +1,5 @@
 import {
+  validRating,
   INTRO_TEXT,
   SCALE_LEGEND,
   SCALE_TINY,
@@ -11,7 +12,7 @@ import {
   findCeoMatch,
 } from "./data.js";
 
-const STORAGE_KEY = "leadership_quiz_v3";
+const STORAGE_KEY = "leadership_compass_v4";
 
 function createInitialState() {
   return {
@@ -26,29 +27,38 @@ function createInitialState() {
 }
 
 function loadState() {
+  const fresh = createInitialState();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createInitialState();
-    const parsed = JSON.parse(raw);
-    return {
-      ...createInitialState(),
-      ...parsed,
-      rankOrder: Array.isArray(parsed.rankOrder) ? parsed.rankOrder : [],
-    };
-  } catch {
-    return createInitialState();
-  }
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return fresh;
+    const ids = STYLES.map(s => s.id);
+    const answers = Object.fromEntries(STYLES.flatMap(s => s.questions)
+      .filter(q => validRating(parsed.answers?.[q.id])).map(q => [q.id, parsed.answers[q.id]]));
+    const rankOrder = Array.isArray(parsed.rankOrder) ? [...new Set(parsed.rankOrder.filter(id => ids.includes(id)))] : [];
+    const unlocked = Array.isArray(parsed.unlockedParts) ? parsed.unlockedParts.filter(p => Number.isInteger(p) && p >= 1 && p <= 6) : [1];
+    const unlockedParts = Array.from({length: Math.max(1, ...unlocked)}, (_, i) => i + 1);
+    const q2Crunch = ids.includes(parsed.q2Crunch) ? parsed.q2Crunch : null;
+    const complete = Object.keys(answers).length === 10 && rankOrder.length === 5 && q2Crunch;
+    const demoUnlock = parsed.demoUnlock === true;
+    let currentView = parsed.currentView;
+    if (currentView === "results" ? !complete : !Number.isInteger(currentView) || currentView < 1 || currentView > 6 || (!demoUnlock && !unlockedParts.includes(currentView))) currentView = 1;
+    return { ...fresh, answers, rankOrder, unlockedParts, q2Crunch, currentView, demoUnlock, ceoPool: parsed.ceoPool === "indian" ? "indian" : "global" };
+  } catch { return fresh; }
 }
 
 let state = loadState();
 let gateError = "";
-let copyFeedbackTimer = null;
+let storageAvailable = true;
+let modalReturnFocus = null;
 
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    storageAvailable = true;
+    document.getElementById("saveStatus").textContent = "Answers stay in this browser · Saved automatically";
   } catch {
-    // Ignore storage quota errors in restricted private browsers
+    storageAvailable = false;
+    document.getElementById("saveStatus").textContent = "Saving is unavailable. Keep this tab open.";
   }
 }
 
@@ -76,10 +86,10 @@ function unlockPart(partNum) {
 function isPartComplete(partNum) {
   if (partNum >= 1 && partNum <= 5) {
     const style = STYLES[partNum - 1];
-    return style.questions.every((q) => typeof state.answers[q.id] === "number");
+    return style.questions.every((q) => validRating(state.answers[q.id]));
   }
   if (partNum === 6) {
-    return state.rankOrder.length === 5 && Boolean(state.q2Crunch);
+    return new Set(state.rankOrder).size === 5 && STYLES.some(s => s.id === state.q2Crunch);
   }
   return false;
 }
@@ -89,13 +99,16 @@ function allQuizPartsComplete() {
 }
 
 function navigateTo(nextView) {
+  if (nextView === "results" ? !allQuizPartsComplete() : !Number.isInteger(nextView) || nextView < 1 || nextView > 6 || !isPartUnlocked(nextView)) return;
   const changed = state.currentView !== nextView;
   state.currentView = nextView;
   gateError = "";
   saveState();
-  render();
+  render(false);
   if (changed) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    mainEl.querySelector("h1")?.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 }
 
@@ -105,7 +118,7 @@ function handleUrlParams() {
   const codeParam = (params.get("code") || "").trim().toUpperCase();
   const presenterParam = params.get("presenter");
 
-  if (partParam >= 1 && partParam <= 6) {
+  if (Number.isInteger(partParam) && partParam >= 1 && partParam <= 6) {
     const expected = getUnlockCodeForPart(partParam);
     if (!expected || codeParam === expected) {
       unlockPart(partParam);
@@ -119,7 +132,9 @@ function handleUrlParams() {
   }
 
   if (params.has("part") || params.has("code") || params.has("presenter")) {
-    window.history.replaceState({}, document.title, window.location.pathname);
+    ["part", "code", "presenter"].forEach(key => params.delete(key));
+    const remaining = params.toString();
+    window.history.replaceState({}, document.title, window.location.pathname + (remaining ? `?${remaining}` : "") + window.location.hash);
   }
 }
 
@@ -197,67 +212,78 @@ function renderVennStyleLabel(name, x, baseY) {
 
 function renderVennSvg(dominantName, supportingName) {
   return `
-    <svg viewBox="0 0 300 144" width="100%" aria-label="Dominant and Supporting Venn Overlap">
+    <svg viewBox="0 0 300 144" width="100%" aria-label="Your first and next preferences">
       <circle cx="104" cy="72" r="62" fill="rgba(15, 118, 110, 0.18)" stroke="#0f766e" stroke-width="2" />
       <circle cx="196" cy="72" r="62" fill="rgba(29, 78, 216, 0.18)" stroke="#1d4ed8" stroke-width="2" />
-      <text x="86" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">DOMINANT</text>
+      <text x="86" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">FIRST</text>
       ${renderVennStyleLabel(dominantName, 86, 74)}
-      <text x="214" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">SUPPORTING</text>
+      <text x="214" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">NEXT</text>
       ${renderVennStyleLabel(supportingName, 214, 74)}
-      <text x="150" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#181a1f">YOU</text>
+      <text x="150" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#181a1f">AIM</text>
     </svg>
   `;
 }
 
 // ---------- Plain-Text Share Card & Clipboard ----------
+function tieExplanation(res) {
+  if (res.allTied) return "All five approaches received the same total rating. Your final priority order determined the order shown here; there is no clear first or last preference in your ratings.";
+  if (res.hasTies) return "Some approaches received the same total rating. Your final priority order decided their order; tied ratings do not indicate a stronger or weaker preference.";
+  return "Each approach combines two ratings. Your highest totals appear first. Your priority order only breaks ties; the deadline choice is a separate reflection.";
+}
+
 function buildProfileShareText() {
   const res = computeProfile(state.answers, state.rankOrder);
-  const ceoMatch = findCeoMatch(
-    res.dominant.style.id,
-    res.supporting.style.id,
-    res.notThis.style.id,
-    state.ceoPool
-  );
-  const topRankOpt = RANK_OPTIONS.find((r) => r.styleId === state.rankOrder[0]);
-  const crunchStyle = STYLES.find((s) => s.id === state.q2Crunch);
-  const poolLabel = state.ceoPool === "indian" ? "Indian" : "Global";
-
-  return [
-    "My Leadership Profile",
-    `Archetype: ${res.synergy.archetype} (${res.dominant.style.name} + ${res.supporting.style.name})`,
-    `Profile Shape: ${res.spreadProfile.label}`,
-    `Dominant: ${res.dominant.style.name}`,
-    `Supporting: ${res.supporting.style.name}`,
-    `Not This: ${res.notThis.style.name}`,
-    `Crunch Instinct: ${crunchStyle ? crunchStyle.name : "N/A"}`,
-    `Top Ranked Principle: ${topRankOpt ? topRankOpt.label : "N/A"}`,
-    `CEO Match (${poolLabel}): ${ceoMatch.ceo.name} (${ceoMatch.badge})`,
-  ].join("\n");
+  return ["My aspirational leadership profile", `${res.dominant.style.name} + ${res.supporting.style.name}`,
+    `An approach to explore: ${res.synergy.archetype}`,
+    `Least preferred in this exercise: ${res.notThis.style.name}`,
+    tieExplanation(res),
+    `One thing to try: ${res.notThis.style.borrowHabit}`,
+    "A reflection on the leader I want to become, not a validated assessment of ability."].join("\n");
 }
 
-function copyTextWithFallback(text) {
+async function copyTextWithFallback(text) {
   if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+    try { await navigator.clipboard.writeText(text); return; } catch { /* Try selection copy. */ }
   }
-  return Promise.resolve(legacyCopy(text));
-}
-
-function legacyCopy(text) {
+  const previous = document.activeElement;
   const ta = document.createElement("textarea");
   ta.value = text;
   ta.setAttribute("readonly", "");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
+  ta.style.cssText = "position:fixed;left:0;top:0;opacity:0";
   document.body.appendChild(ta);
   ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
+  try { if (!document.execCommand("copy")) throw new Error("Copy unavailable"); }
+  finally { ta.remove(); previous?.focus({ preventScroll: true }); }
 }
+
+async function copyWithFeedback(button, text, label) {
+  button.disabled = true;
+  try { await copyTextWithFallback(text); button.textContent = "✓ Copied"; announce("Copied to clipboard."); }
+  catch { button.textContent = "Try copying again"; announce("Copy was unavailable. You can save or print your profile instead."); }
+  finally { button.disabled = false; setTimeout(() => { if (button.isConnected) button.textContent = label; }, 2500); }
+}
+
+function announce(message) { document.getElementById("interactionStatus").textContent = message; }
 
 // ---------- Rendering ----------
 const mainEl = document.getElementById("appMain");
 const progressMetaEl = document.getElementById("progressMeta");
+const progressTrackEl = document.getElementById("progressTrack");
 const progressFillEl = document.getElementById("progressFill");
+
+const STYLE_LABELS = {
+  transformational: "Inspire change", autocratic: "Make the call", democratic: "Bring people in",
+  transactional: "Set clear expectations", laissezFaire: "Give people room",
+};
+
+function renderAssessmentHeading(partNum) {
+  if (partNum !== 1) return `<p class="eyebrow">Your future leadership · Part ${partNum} of 6</p>`;
+  return `<section class="welcome-hero"><p class="eyebrow">A small pause. A fresh perspective.</p>
+    <h1 tabindex="-1">What kind of leader do you want to become?</h1>
+    <p class="hero-copy">Two quick choices at a time. One idea to take with you.</p>
+    <div class="hero-details"><span>About 5 minutes of tapping</span><span>No right answers</span></div>
+    </section>`;
+}
 
 function renderStepper() {
   const chips = [1, 2, 3, 4, 5, 6]
@@ -275,7 +301,7 @@ function renderStepper() {
         .join(" ");
       const icon = !unlocked ? "🔒" : done ? "✓" : `${num}`;
       const label = `Part ${num}`;
-      return `<button type="button" class="${cls}" data-nav-part="${num}" ${!unlocked ? "disabled" : ""}><span>${icon}</span><span>${label}</span></button>`;
+      return `<button type="button" class="${cls}" data-nav-part="${num}" ${active ? 'aria-current="step"' : ""} ${!unlocked ? "disabled" : ""}><span>${icon}</span><span>${label}</span></button>`;
     })
     .join("");
 
@@ -295,7 +321,7 @@ function renderStylePart(partNum) {
         .map(
           (val) => `
           <button type="button" class="likert-btn ${selectedVal === val ? "selected" : ""}"
-                  data-q="${q.id}" data-val="${val}" aria-pressed="${selectedVal === val}">
+                  data-q="${q.id}" data-val="${val}" aria-label="${SCALE_TINY[val - 1]}" aria-pressed="${selectedVal === val}">
             <span>${val}</span>
             <span class="tiny-label">${SCALE_TINY[val - 1]}</span>
           </button>`
@@ -303,10 +329,7 @@ function renderStylePart(partNum) {
         .join("");
 
       return `
-        <div class="question-card">
-          <p class="question-prompt">${i + 1}. ${q.prompt}<span class="req-star">*</span></p>
-          <div class="likert-row">${buttons}</div>
-        </div>
+        <fieldset class="question-card"><legend class="question-prompt">${q.prompt}</legend><div class="likert-row">${buttons}</div></fieldset>
       `;
     })
     .join("");
@@ -325,34 +348,33 @@ function renderStylePart(partNum) {
   } else {
     footerGateHtml = `
       <div class="gate-box">
-        ${complete ? `<div class="saved-badge">✓ Part ${partNum} saved automatically on your device</div>` : ""}
-        <div class="gate-title">Wait for the next case study</div>
+        ${complete ? `<div class="saved-badge">${storageAvailable ? "✓ Part " + partNum + " saved" : "✓ Part " + partNum + " complete — keep this tab open"}</div>` : ""}
+        <div class="gate-title">A moment to listen</div>
         <p class="gate-sub">
           ${complete
-            ? `Keep this tab open. When the presenter reveals the Part ${nextPart} slide code, enter it below (or scan the next QR code).`
-            : `Answer both questions above, then wait for the presenter's Part ${nextPart} unlock code.`}
+            ? `You’re done with this part. Listen to the next story, then enter its slide code.`
+            : `Choose an answer for each statement. The next slide code will open Part ${nextPart}.`}
         </p>
         <div class="unlock-row">
-          <input type="text" id="unlockCodeInput" class="code-input" placeholder="Enter 1-word slide code" autocomplete="off" />
+          <input aria-label="Slide code for Part ${nextPart}" autocapitalize="characters" spellcheck="false" type="text" id="unlockCodeInput" class="code-input" placeholder="Enter 1-word slide code" autocomplete="off" />
           <button type="button" class="btn btn-primary" id="btnUnlockNext" data-target-part="${nextPart}" ${!complete ? "disabled" : ""}>
             Unlock Part ${nextPart}
           </button>
         </div>
-        ${gateError ? `<div class="error-msg">${gateError}</div>` : ""}
+        ${gateError ? `<div class="error-msg" role="alert">${gateError}</div>` : ""}
       </div>
       ${partNum > 1 ? `<div class="nav-actions"><button type="button" class="btn btn-secondary" data-go="${partNum - 1}">← Back to Part ${partNum - 1}</button></div>` : ""}
     `;
   }
 
   return `
-    <h1>What kind of leader do you want to become?</h1>
-    ${partNum === 1 ? `<div class="intro-box">${INTRO_TEXT}</div>` : ""}
+    ${renderAssessmentHeading(partNum)}
+    ${partNum === 1 ? `<p class="answer-guidance">${INTRO_TEXT}</p>` : ""}
     ${renderStepper()}
     <div class="style-header">
-      <h2>${partNum}. ${style.name}</h2>
-      <span class="style-badge">Case Study ${partNum}</span>
+      ${partNum === 1 ? `<h2 class="part-title">${STYLE_LABELS[style.id]}</h2>` : `<h1 tabindex="-1" class="part-title">${STYLE_LABELS[style.id]}</h1>`}
+      <span class="style-badge">${style.name}</span>
     </div>
-    <p class="case-cue">${style.caseCue}</p>
     <div class="scale-legend">${SCALE_LEGEND}</div>
     ${questionsHtml}
     ${footerGateHtml}
@@ -367,7 +389,7 @@ function renderPart6() {
     const rankIdx = state.rankOrder.indexOf(opt.styleId);
     const ranked = rankIdx !== -1;
     return `
-      <button type="button" class="choice-btn ${ranked ? "selected" : ""}" data-rank-style="${opt.styleId}">
+      <button type="button" class="choice-btn ${ranked ? "selected" : ""}" data-rank-style="${opt.styleId}" aria-pressed="${ranked}" aria-label="${opt.label}${ranked ? `, priority ${rankIdx + 1}` : ", unranked"}">
         <span class="rank-num">${ranked ? rankIdx + 1 : ""}</span>
         <span>${opt.label}</span>
       </button>`;
@@ -376,7 +398,7 @@ function renderPart6() {
   const crunchButtons = CRUNCH_OPTIONS.map((opt) => {
     const selected = state.q2Crunch === opt.styleId;
     return `
-      <button type="button" class="choice-btn ${selected ? "selected" : ""}" data-crunch-style="${opt.styleId}">
+      <button type="button" class="choice-btn ${selected ? "selected" : ""}" data-crunch-style="${opt.styleId}" aria-pressed="${selected}">
         <span class="choice-radio"></span>
         <span>${opt.label}</span>
       </button>`;
@@ -387,32 +409,32 @@ function renderPart6() {
       ? `<div class="pressure-callout shift">
            <strong>Almost ready:</strong> You still need to complete
            ${missingParts.map((p) => `<button type="button" class="link-btn" data-force-part="${p}">Part ${p}</button>`).join(", ")}
-           before viewing your Leadership Report.
+           before viewing your profile.
          </div>`
       : "";
 
   return `
-    <h1>What kind of leader do you want to become?</h1>
+    ${renderAssessmentHeading(6)}
     ${renderStepper()}
     <div class="style-header">
-      <h2>6. Priorities &amp; Crunch Move</h2>
+      <h1 tabindex="-1" class="part-title">One last team moment.</h1>
       <span class="style-badge">Final Part</span>
     </div>
     ${missingAlert}
     <div class="question-card">
-      <p class="question-prompt">Q1. Tap all 5 in order, from what matters most to you as a leader to what matters least.<span class="req-star">*</span></p>
+      <p class="question-prompt">Tap all five, from your highest to lowest priority.<span class="req-star">*</span></p>
       <div class="rank-header-row">
-        <span class="small-note">${state.rankOrder.length}/5 ranked</span>
+        <span class="small-note">${state.rankOrder.length}/5 ranked · Tap again to undo</span>
         <button type="button" class="link-btn" id="btnClearOrder" ${state.rankOrder.length === 0 ? "disabled" : ""}>Clear order</button>
       </div>
       <div class="choice-list">${rankButtons}</div>
     </div>
     <div class="question-card">
-      <p class="question-prompt">Q2. A team assignment you are leading is due in 48 hours and two sections are far behind. What is your first move?<span class="req-star">*</span></p>
+      <p class="question-prompt">Your team has 48 hours left and is falling behind. What would you want your first move to be?<span class="req-star">*</span></p>
       <div class="choice-list">${crunchButtons}</div>
     </div>
     <button type="button" class="btn btn-accent" id="btnShowResults" ${!ready ? "disabled" : ""}>
-      Reveal My Leadership Report →
+      See my future leadership profile →
     </button>
     <div class="nav-actions">
       <button type="button" class="btn btn-secondary" data-go="5">← Back to Part 5</button>
@@ -422,102 +444,70 @@ function renderPart6() {
 
 function renderResults() {
   const res = computeProfile(state.answers, state.rankOrder);
-  const ceoMatch = findCeoMatch(
-    res.dominant.style.id,
-    res.supporting.style.id,
-    res.notThis.style.id,
-    state.ceoPool
-  );
-
-  const crunchStyle = STYLES.find((s) => s.id === state.q2Crunch);
-  const crunchMatches = crunchStyle && crunchStyle.id === res.dominant.style.id;
-  const crunchLine = CRUNCH_LINES[state.q2Crunch] || "";
-
-  const crunchCalloutHtml = crunchStyle
-    ? `<div class="pressure-callout ${crunchMatches ? "" : "shift"}">
-         ${
-           crunchMatches
-             ? `<strong>Crunch Instinct Matches Your Lead Style (${crunchStyle.name}):</strong> When a deadline tightens, your gut move aligns cleanly with your Dominant style.`
-             : `<strong>Crunch Gear Shift (${res.dominant.style.name} → ${crunchStyle.name}):</strong> With 48 hours left, your first instinct shifts to <strong>${crunchStyle.name}</strong> rather than your Dominant <strong>${res.dominant.style.name}</strong>.`
-         }
-         <p>${crunchLine}</p>
-       </div>`
-    : "";
-
-  return `
-    <div class="venn-banner">
-      <div class="venn-kicker">Your Leadership Profile</div>
+  const crunch = STYLES.find(s => s.id === state.q2Crunch);
+  const ceo = findCeoMatch(res.dominant.style.id, res.supporting.style.id, res.notThis.style.id, state.ceoPool);
+  const dims = res.synergy.dimensions;
+  return `<p class="eyebrow">Your aspirational leadership profile</p>
+    <h1 tabindex="-1">A direction to grow into.</h1>
+    <p class="hero-copy">A snapshot of the leader you want to become.</p>
+    <section class="venn-banner" aria-label="Your preferred combination">
+      <div class="venn-kicker">${res.allTied ? "An equally rated set of approaches" : "Your preferred combination"}</div>
       <div class="venn-headline">${res.dominant.style.name} + ${res.supporting.style.name}</div>
-      <div class="venn-archetype">Archetype: ${res.synergy.archetype}</div>
-      <div class="triple-pills">
-        <div class="result-pill"><div class="lbl">Dominant</div><div class="val">${res.dominant.style.name}</div></div>
-        <div class="result-pill"><div class="lbl">Supporting</div><div class="val">${res.supporting.style.name}</div></div>
-        <div class="result-pill"><div class="lbl">Not This</div><div class="val">${res.notThis.style.name}</div></div>
-      </div>
-      <div class="spread-badge">
-        <strong>Profile Shape: ${res.spreadProfile.label}</strong> — ${res.spreadProfile.description}
-      </div>
+      <p class="venn-archetype">${res.synergy.archetype}</p>
+      <p class="profile-one-line">${STYLE_LABELS[res.dominant.style.id]}. ${STYLE_LABELS[res.supporting.style.id]}.</p>
+    </section>
+    <p class="tie-note">${tieExplanation(res)}</p>
+    <section class="takeaway-card"><p class="eyebrow">Take just one thing with you</p>
+      <h2>Try this with your next team.</h2><p>${res.notThis.style.borrowHabit}</p>
+      <p class="small-note">${res.allTied ? "A prompt drawn from your final priority order." : `An idea to borrow from ${res.notThis.style.name}, your least preferred approach in this exercise.`} A lower preference is not a weakness.</p>
+    </section>
+    <div class="results-btn-group primary-actions">
+      <button type="button" class="btn btn-primary" id="btnCopyProfile">Copy my takeaway</button>
+      <button type="button" class="btn btn-secondary" id="btnPrint">Save / print</button>
     </div>
-
-    <div class="charts-grid">
-      <div class="panel">
-        <h3>5-Style Spectrum</h3>
-        ${renderRadarSvg(res.rows)}
-      </div>
-      <div class="panel">
-        <h3>Your Venn Overlap</h3>
-        ${renderVennSvg(res.dominant.style.name, res.supporting.style.name)}
-        <div class="ceo-toggle" role="group" aria-label="CEO match set">
-          <button type="button" class="${state.ceoPool === "global" ? "active" : ""}" data-ceo-pool="global">Global CEOs</button>
-          <button type="button" class="${state.ceoPool === "indian" ? "active" : ""}" data-ceo-pool="indian">Indian CEOs</button>
-        </div>
-        <div class="ceo-badge">${ceoMatch.badge}</div>
-        <p class="small-note" style="margin:0;color:#181a1f;">
-          <strong>${ceoMatch.ceo.name}</strong> — ${ceoMatch.ceo.company}.<br/>
-          ${ceoMatch.ceo.summary}
-        </p>
-        ${ceoMatch.contrastNote ? `<p class="ceo-contrast">${ceoMatch.contrastNote}</p>` : ""}
-        <p class="ceo-caution">${ceoMatch.ceo.cautionEdge}</p>
-      </div>
-    </div>
-
-    <div class="synergy-panel">
-      <h3>Your Leadership Edge &amp; Watch-Out</h3>
-      <p><strong>${res.synergy.archetype} — Edge:</strong> ${res.synergy.edge}</p>
-      <p><strong>Watch-Out:</strong> ${res.synergy.tension}</p>
-    </div>
-
-    ${crunchCalloutHtml}
-
-    <div class="blindspot-card">
-      <h3>Blind Spot: ${res.notThis.style.name}</h3>
-      <p><strong>What gets missed:</strong> ${res.notThis.style.blindSpotCost}</p>
-      <p><strong>One thing to try:</strong> ${res.notThis.style.borrowHabit}</p>
-    </div>
-
-    <p class="reflection-note">A reflection exercise, not a validated assessment.</p>
-
-    <div class="nav-actions">
-      <button type="button" class="btn btn-secondary" data-go="6">← Edit Part 6</button>
-      <div class="results-btn-group">
-        <button type="button" class="btn btn-secondary" id="btnCopyProfile">Copy My Profile</button>
-        <button type="button" class="btn btn-primary" onclick="window.print()">Save / Print Summary</button>
-      </div>
-    </div>
-  `;
+    <details class="explore-profile"><summary>Curious? Explore your profile</summary>
+      <section class="panel"><h2>What your choices point towards</h2>
+        <div class="triple-pills preference-pills">
+          <div><span class="dim-label">First preference</span><strong>${res.dominant.style.name}</strong></div>
+          <div><span class="dim-label">Next preference</span><strong>${res.supporting.style.name}</strong></div>
+          <div><span class="dim-label">Least preferred here</span><strong>${res.notThis.style.name}</strong></div>
+        </div><p>${res.spreadProfile.description}</p>
+      </section>
+      <div class="charts-grid"><section class="panel"><h3>Your five preferences</h3>${renderRadarSvg(res.rows)}
+        <p class="small-note">Based on two ratings per approach. This chart shows preferences, not skill.</p></section>
+        <section class="panel"><h3>The combination to explore</h3>${renderVennSvg(res.dominant.style.name, res.supporting.style.name)}</section></div>
+      <section class="panel"><h3>Ways to explore this combination</h3><div class="dimensions-grid">
+        ${[["Decisions", dims.decisions], ["Direction", dims.direction], ["Teamwork", dims.people], ["Time horizon", dims.horizon]].map(([label,value]) => `<div class="dim-item"><span class="dim-label">${label}</span><strong>${value}</strong></div>`).join("")}
+        </div><p><strong>Possible benefit:</strong> ${res.synergy.edge}</p><p><strong>Something to watch:</strong> ${res.synergy.tension}</p></section>
+      <section class="panel"><h3>Your chosen deadline response</h3><p>You chose: <strong>${STYLE_LABELS[crunch.id]}</strong>.</p>
+        <p class="small-note">A separate scenario choice, not a prediction of how you behave under pressure. It does not change your profile order.</p></section>
+      <section class="panel"><h3>A connection to the case studies</h3>
+        <div class="ceo-toggle" role="group" aria-label="Case-study set">${["global", "indian"].map(pool => `<button type="button" aria-pressed="${state.ceoPool === pool}" class="${state.ceoPool === pool ? "active" : ""}" data-ceo-pool="${pool}">${pool === "global" ? "Global" : "Indian"} examples</button>`).join("")}</div>
+        <p><strong>${ceo.ceo.name}</strong> · ${ceo.badge}</p><p class="small-note">An illustrative link to the approaches discussed in our presentation. It is not a personality match or an assessment of this leader.</p>
+      </section>
+    </details>
+    <p class="reflection-note">Preferences can change. This is a reflection exercise, not a validated assessment.</p>
+    <div class="nav-actions"><button type="button" class="link-btn" data-go="6">← Revisit my answers</button></div>`;
 }
 
-function render() {
-  if (state.currentView === "results") {
-    progressMetaEl.textContent = "Your Leadership Report";
-    progressFillEl.style.width = "100%";
-    mainEl.innerHTML = renderResults();
-  } else {
-    const part = Number(state.currentView);
-    progressMetaEl.textContent = `Part ${part} of 6`;
-    progressFillEl.style.width = `${(part / 6) * 100}%`;
-    mainEl.innerHTML = part <= 5 ? renderStylePart(part) : renderPart6();
-  }
+function render(preserve = true) {
+  const previous = preserve ? document.activeElement : null;
+  const attr = ["data-q", "data-rank-style", "data-crunch-style", "data-ceo-pool"].find(a => previous?.hasAttribute(a));
+  const focusSelector = previous?.id ? `#${previous.id}` : attr ? `[${attr}="${previous.getAttribute(attr)}"]${attr === "data-q" ? `[data-val="${previous.dataset.val}"]` : ""}` : null;
+  const draft = preserve ? document.getElementById("unlockCodeInput")?.value : undefined;
+  const expanded = mainEl.querySelector("details")?.open;
+  if (state.currentView === "results" && !allQuizPartsComplete()) state.currentView = 6;
+  const answered = Object.values(state.answers).filter(validRating).length + (state.rankOrder.length === 5 ? 1 : 0) + (state.q2Crunch ? 1 : 0);
+  const pct = Math.round(answered / 12 * 100);
+  progressMetaEl.textContent = state.currentView === "results" ? "Your profile" : `Part ${state.currentView} of 6`;
+  progressFillEl.style.width = `${pct}%`;
+  progressTrackEl.setAttribute("aria-valuenow", String(pct));
+  progressTrackEl.setAttribute("aria-valuetext", `${answered} of 12 responses complete`);
+  mainEl.innerHTML = state.currentView === "results" ? renderResults() : state.currentView <= 5 ? renderStylePart(state.currentView) : renderPart6();
+  mainEl.querySelectorAll("h1").forEach(h => h.tabIndex = -1);
+  if (draft !== undefined && document.getElementById("unlockCodeInput")) document.getElementById("unlockCodeInput").value = draft;
+  if (expanded && mainEl.querySelector("details")) mainEl.querySelector("details").open = true;
+  if (focusSelector) mainEl.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
 // ---------- Event Delegation ----------
@@ -528,6 +518,7 @@ mainEl.addEventListener("click", (e) => {
     gateError = "";
     saveState();
     render();
+    announce("Answer selected.");
     return;
   }
 
@@ -541,6 +532,7 @@ mainEl.addEventListener("click", (e) => {
     }
     saveState();
     render();
+    announce(`${state.rankOrder.length} of 5 priorities ranked. Tap a selected priority to remove it.`);
     return;
   }
 
@@ -602,19 +594,8 @@ mainEl.addEventListener("click", (e) => {
     return;
   }
 
-  if (e.target.id === "btnCopyProfile") {
-    const btn = e.target;
-    const payload = buildProfileShareText();
-    copyTextWithFallback(payload).then(() => {
-      btn.textContent = "✓ Copied!";
-      clearTimeout(copyFeedbackTimer);
-      copyFeedbackTimer = setTimeout(() => {
-        const currentBtn = document.getElementById("btnCopyProfile");
-        if (currentBtn) currentBtn.textContent = "Copy My Profile";
-      }, 2000);
-    });
-    return;
-  }
+  if (e.target.id === "btnCopyProfile") { copyWithFeedback(e.target, buildProfileShareText(), "Copy my takeaway"); return; }
+  if (e.target.id === "btnPrint") { window.print(); return; }
 
   const poolBtn = e.target.closest("[data-ceo-pool]");
   if (poolBtn) {
@@ -637,7 +618,7 @@ document.getElementById("btnReset").addEventListener("click", () => {
     state = createInitialState();
     gateError = "";
     saveState();
-    render();
+    render(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 });
@@ -678,33 +659,56 @@ function openPresenterModal() {
           <strong>${item.label}</strong><br/>
           <span>Slide Code: <code>${item.code}</code></span>
         </div>
-        <button type="button" class="btn btn-secondary" data-copy-url="${item.url}">Copy QR URL</button>
+        <button type="button" class="btn btn-secondary" data-link-index="${items.indexOf(item)}">Copy QR URL</button>
       </div>`
     )
     .join("");
 
+  presenterLinksList.querySelectorAll("[data-link-index]").forEach(button => { button.dataset.copyUrl = items[Number(button.dataset.linkIndex)].url; });
+  modalReturnFocus = document.activeElement;
   presenterModal.classList.remove("hidden");
+  document.querySelector(".app-shell").inert = true;
+  document.body.style.overflow = "hidden";
+  document.getElementById("btnClosePresenter").focus();
 }
 
-document.getElementById("btnClosePresenter").addEventListener("click", () => {
+function closePresenterModal() {
   presenterModal.classList.add("hidden");
+  document.querySelector(".app-shell").inert = false;
+  document.body.style.overflow = "";
+  (modalReturnFocus?.isConnected ? modalReturnFocus : brandPill).focus({ preventScroll: true });
+}
+document.getElementById("btnClosePresenter").addEventListener("click", closePresenterModal);
+presenterModal.addEventListener("click", e => {
+  if (e.target === presenterModal) closePresenterModal();
+  const button = e.target.closest("[data-copy-url]");
+  if (button) copyWithFeedback(button, button.dataset.copyUrl, "Copy QR URL");
 });
-
-presenterModal.addEventListener("click", (e) => {
-  if (e.target === presenterModal) presenterModal.classList.add("hidden");
-  const copyBtn = e.target.closest("[data-copy-url]");
-  if (copyBtn) {
-    navigator.clipboard?.writeText(copyBtn.dataset.copyUrl);
-    copyBtn.textContent = "Copied!";
-    setTimeout(() => (copyBtn.textContent = "Copy QR URL"), 1200);
-  }
+presenterModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); closePresenterModal(); }
+  if (e.key !== "Tab") return;
+  const controls = [...presenterModal.querySelectorAll("button:not(:disabled), input")];
+  const first = controls[0], last = controls.at(-1);
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
 toggleDemoUnlock.addEventListener("change", (e) => {
   state.demoUnlock = e.target.checked;
   saveState();
+  if (!state.demoUnlock && state.currentView !== "results" && !isPartUnlocked(state.currentView)) state.currentView = 1;
   render();
 });
 
+window.addEventListener("beforeprint", () => {
+  const details = mainEl.querySelector("details");
+  if (details) { details.dataset.wasOpen = String(details.open); details.open = true; }
+});
+window.addEventListener("afterprint", () => {
+  const details = mainEl.querySelector("details");
+  if (details) details.open = details.dataset.wasOpen === "true";
+});
+
 handleUrlParams();
+saveState();
 render();
