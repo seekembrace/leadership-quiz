@@ -10,7 +10,7 @@ import {
   CRUNCH_LINES,
   computeProfile,
   findCeoMatch,
-} from "./data.js";
+} from "./data.js?v=audience-2";
 
 const STORAGE_KEY = "leadership_compass_v4";
 
