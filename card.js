@@ -1,4 +1,4 @@
-import { styles } from "./data.js?v=trip1";
+import { styles } from "./data.js?v=trip2";
 
 const palettes = {
   L: ["#19414c","#cae4de","#6a9e97","#f9bb68"],
@@ -87,8 +87,8 @@ export async function buildCard(result, state) {
     lines(v,435,1068+i*84,589,65,46,"bold");
   });
   lines(result.insight,66,1366,948,154,41);
-  label("ONE THING TO TRY",1544);
-  lines(result.action,66,1595,948,182,43,"bold","Georgia");
+  label("A QUESTION TO CONSIDER",1544);
+  lines(result.tension,66,1595,948,182,43,"bold","Georgia");
   ctx.fillStyle = ink;
   ctx.fillRect(0,1810,1080,110);
   lines("LEADERSHIP COMPASS     /     THE GROUP TRIP",66,1851,948,48,32,"bold","Arial","#fffaf0");

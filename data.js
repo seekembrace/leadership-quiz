@@ -7,8 +7,7 @@ export const styles = {
       "Before discussing hotels and transport, I would get everyone talking about what would make this trip worth remembering.",
       "Even if everyone is happy with the existing plan, I would try to get them excited about a better idea that takes more effort."
     ],
-    crisis: "Find a way to turn the cancellation into a new adventure.",
-    action: "Ask everyone what would make the extra effort worth it before pitching a bigger idea."
+    crisis: "Find a way to turn the cancellation into a new adventure."
   },
   A: {
     name: "Autocratic", goal: "Take the lead when a decision is needed", short: "Make the call",
@@ -17,8 +16,7 @@ export const styles = {
       "If two equally good hotels are available and nobody can agree, I would choose one myself and ask everyone to go with it.",
       "When planning begins, I would tell each friend what to handle instead of waiting for them to choose."
     ],
-    crisis: "Pick an available hotel within budget and ask everyone to confirm right away.",
-    action: "When a discussion stalls, recommend one option and explain the trade-off in a sentence."
+    crisis: "Pick an available hotel within budget and ask everyone to confirm right away."
   },
   D: {
     name: "Democratic", goal: "Give everyone a voice in decisions", short: "Hear everyone",
@@ -27,8 +25,7 @@ export const styles = {
       "Even if I strongly prefer one itinerary, I would go with the majority vote.",
       "If three of us agree but one friend is unusually quiet, I would pause to hear their opinion before we decide."
     ],
-    crisis: "Get everyone on a quick call and decide together.",
-    action: "Before the next vote, invite the person who has spoken least to share a concern."
+    crisis: "Get everyone on a quick call and decide together."
   },
   X: {
     name: "Transactional", goal: "Set clear expectations and follow through", short: "Keep commitments",
@@ -37,8 +34,7 @@ export const styles = {
       "I would agree on exactly what each friend needs to arrange and by when, even if they find it too formal.",
       "If a friend misses a booking deadline, I would ask them to sort it out instead of quietly taking over."
     ],
-    crisis: "Check the refund and compare replacement costs against our budget.",
-    action: "Agree on one deadline and what the group will do if someone misses it."
+    crisis: "Check the refund and compare replacement costs against our budget."
   },
   L: {
     name: "Laissez-faire", goal: "Trust people to work things out their own way", short: "Give people room",
@@ -47,19 +43,18 @@ export const styles = {
       "If a friend agrees to arrange our stay, I would trust their choice without checking the options myself.",
       "If a friend is planning part of the trip differently from how I would, I would leave them to it unless they ask for help or something goes wrong."
     ],
-    crisis: "Ask the friend who knows the area best to find a place and let them handle it.",
-    action: "Agree on the outcome, then let a teammate choose the method without checking every step."
+    crisis: "Ask the friend who knows the area best to find a place and let them handle it."
   }
 };
 
 export const ids = Object.keys(styles);
 export const stages = [
-  {speaker: "Warren Buffett", code: "MOAT", style: "L", title: "The hotel shortlist", lens: "What would you trust someone else to decide once you’ve set a budget?"},
-  {speaker: "Dr. Lisa Su", code: "CHIP", style: "T", title: "The big idea", lens: "What could make a group willing to change direction together?"},
-  {speaker: "Elon Musk", code: "ORBIT", style: "A", title: "The group chat stalls", lens: "When would a quick decision be worth giving up another round of debate?"},
-  {speaker: "Roshni Nadar Malhotra", code: "VOICE", style: "D", title: "Three votes and a silence", lens: "How would you bring a quiet voice into an important decision?"},
+  {speaker: "Nithin Kamath", code: "TRADE", style: "L", title: "The hotel shortlist", lens: "What would you trust someone else to decide once you’ve set a budget?"},
   {speaker: "Falguni Nayar", code: "BEAUTY", style: "X", title: "Who booked what?", lens: "Which commitment would you check before moving to the next step?"},
-  {speaker: "Nithin Kamath", code: "TRADE", title: "The last call", lens: "When time is short, what can a trusted teammate handle independently?"}
+  {speaker: "Elon Musk", code: "ORBIT", style: "A", title: "The group chat stalls", lens: "When would a quick decision be worth giving up another round of debate?"},
+  {speaker: "Dr. Lisa Su", code: "CHIP", style: "T", title: "The big idea", lens: "What could make a group willing to change direction together?"},
+  {speaker: "Roshni Nadar Malhotra", code: "VOICE", style: "D", title: "Three votes and a silence", lens: "How would you bring a quiet voice into an important decision?"},
+  {speaker: "Warren Buffett", code: "MOAT", title: "The last call", lens: "When time is short, what can a trusted teammate handle independently?"}
 ];
 
 // Each ordered pair has a distinct travel persona, archetype, strength and tension.
@@ -152,8 +147,7 @@ export function profile({answers, rank, aim, crisis}) {
   } else {
     insight = "You chose three different approaches. What changed when you had just one night to act?";
   }
-  const practice = top.includes(aim) && aim === crisis ? rows.at(-1).id : aim;
   return {rows, first, second, personality, archetype, meaning, tension, explanation, allTied,
     everyday: allTied ? "All five tied" : styles[first].name + (top.length > 1 ? " (tie)" : ""),
-    insight, action: styles[practice].action};
+    insight};
 }

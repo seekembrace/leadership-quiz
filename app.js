@@ -1,9 +1,9 @@
-import {ids, styles, stages, validRating, profile} from "./data.js?v=trip1";
-import {landscape, buildCard} from "./card.js?v=trip1";
+import {ids, styles, stages, validRating, profile} from "./data.js?v=trip2";
+import {landscape, buildCard} from "./card.js?v=trip2";
 
 const $ = selector => document.querySelector(selector);
 const main = $("#appMain");
-const storageKey = "leadership_compass_trip_v1";
+const storageKey = "leadership_compass_trip_v2";
 const stops = ["Start", ...stages.map(s => s.title)];
 const scale = ["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
 const fresh = () => ({view:0, unlocked:0, aim:null, answers:{}, rank:[], crisis:null});
@@ -199,7 +199,7 @@ $("#reset").onclick = ()=>{
 function summary(p) {
   return [p.personality, p.archetype, styles[p.first].name+" + "+styles[p.second].name,
     p.meaning, "My goal · "+styles[state.aim].name, "Trip preference · "+p.everyday,
-    "Hotel crisis · "+styles[state.crisis].name, p.explanation, p.insight, "I’ll try this. "+p.action].join("\n");
+    "Hotel crisis · "+styles[state.crisis].name, p.explanation, p.insight].join("\n");
 }
 async function copyText(text, status) {
   try {
@@ -240,7 +240,7 @@ function results() {
       <p class="note">${p.explanation}</p>
     </div>
     <dl>${[["My goal",styles[state.aim].name],["Trip preference",p.everyday],["Hotel crisis",styles[state.crisis].name]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-    <div class="intro"><p class="lead">${p.insight}</p><p class="tag">One thing to try</p><p>${p.action}</p></div>
+    <div class="intro"><p class="lead">${p.insight}</p></div>
     </section>
     <div class="actions"><a id="download" class="primary" aria-disabled="true" download="my-leadership-card.png">Preparing card…</a>
     <button class="secondary" id="share" disabled>${navigator.share ? "Share" : "Copy summary"}</button></div>
